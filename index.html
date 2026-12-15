@@ -4,1095 +4,825 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#eaf6ff">
-<meta name="description" content="Sapno ki Udaan - जहाँ हौसले उड़ान भरते हैं!">
-<title>Sapno ki Udaan | जहाँ हौसले उड़ान भरते हैं</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#080d20">
+<title>Sapno ki Udaan | Explore Your Universe</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
- --bg:#eff8ff;
- --surface:#ffffff;
- --surface2:#e3f3ff;
- --text:#183b56;
- --muted:#71899d;
- --blue:#4ca9e8;
- --deep:#247eb8;
- --border:#dceefa;
- --shadow:0 12px 35px rgba(56,135,190,.12);
+ --bg:#080d20;
+ --bg2:#0d1630;
+ --card:rgba(19,30,61,.78);
+ --text:#eef5ff;
+ --muted:#9cafd0;
+ --blue:#75c8ff;
+ --cyan:#45e0f2;
+ --purple:#a98bff;
+ --border:rgba(132,183,255,.19);
+ --shadow:0 15px 45px rgba(0,0,0,.25);
+ --nav:rgba(8,13,32,.83);
 }
-body.dark{
- --bg:#0b1727;
- --surface:#14263b;
- --surface2:#1c344d;
- --text:#edf7ff;
- --muted:#a5bbce;
- --blue:#6bbcf1;
- --deep:#83cafa;
- --border:#29425b;
- --shadow:0 12px 35px rgba(0,0,0,.2);
+body.light{
+ --bg:#edf6ff;
+ --bg2:#e2efff;
+ --card:rgba(255,255,255,.83);
+ --text:#172d4c;
+ --muted:#647b9b;
+ --blue:#398fce;
+ --cyan:#219eaf;
+ --purple:#8062d9;
+ --border:rgba(65,135,205,.2);
+ --shadow:0 15px 45px rgba(59,116,174,.12);
+ --nav:rgba(239,247,255,.88);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{
- font-family:Poppins,"Noto Sans Devanagari",sans-serif;
- background:var(--bg);
- color:var(--text);
- transition:background .3s,color .3s;
- overflow-x:hidden;
+ font-family:'Hind Siliguri',sans-serif;
+ background:var(--bg);color:var(--text);
+ overflow-x:hidden;transition:background .3s,color .3s;
 }
 a{text-decoration:none;color:inherit}
-button{font:inherit;cursor:pointer}
-header{
- position:sticky;
- top:0;
- z-index:100;
- background:color-mix(in srgb,var(--bg) 88%,transparent);
- backdrop-filter:blur(18px);
- border-bottom:1px solid var(--border);
+button,input{font:inherit}
+button{cursor:pointer}
+.container{width:min(1160px,92%);margin:auto}
+.section{padding:76px 0}
+.heading{text-align:center;margin-bottom:30px}
+.eyebrow{
+ color:var(--cyan);font:600 11px Poppins;
+ letter-spacing:3px;text-transform:uppercase
 }
-.nav{
- max-width:1180px;
- margin:auto;
- padding:13px 22px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:15px;
-}
-.logo{
- font-size:21px;
- font-weight:800;
- color:var(--deep);
- letter-spacing:-1px;
-}
-.logo span{color:var(--blue)}
-.nav-right{display:flex;align-items:center;gap:18px}
-.links{display:flex;gap:22px;align-items:center}
-.links a{
- font-size:12px;
- font-weight:600;
- color:var(--muted);
-}
-.links a:hover{color:var(--blue)}
-.theme{
- width:42px;
- height:42px;
- border-radius:14px;
- background:var(--surface2);
- color:var(--text);
- border:1px solid var(--border);
- font-size:19px;
-}
-.menu{
- display:none;
- background:var(--surface2);
- color:var(--text);
- padding:10px;
- border-radius:10px;
+.heading h2{font-size:clamp(27px,5vw,39px);margin:8px 0}
+.heading p{color:var(--muted);font-size:15px}
+.gradient{
+ background:linear-gradient(100deg,var(--blue),var(--cyan),var(--purple));
+ -webkit-background-clip:text;background-clip:text;color:transparent
 }
 
-/* WELCOME POPUP */
-.welcome-screen{
- position:fixed;
- inset:0;
- z-index:9999;
- display:flex;
- justify-content:center;
- align-items:center;
- padding:20px;
- background:rgba(225,244,255,.97);
- backdrop-filter:blur(16px);
- transition:.5s ease;
+/* COSMOS BACKGROUND */
+.space{
+ position:fixed;inset:0;z-index:-3;overflow:hidden;
+ background:
+ radial-gradient(ellipse at 15% 20%,rgba(51,77,159,.18),transparent 35%),
+ radial-gradient(ellipse at 85% 70%,rgba(80,42,142,.17),transparent 35%);
 }
-body.dark .welcome-screen{
- background:rgba(7,20,36,.97);
+body.light .space{
+ background:
+ radial-gradient(ellipse at 15% 20%,rgba(90,170,240,.15),transparent 35%),
+ radial-gradient(ellipse at 85% 70%,rgba(145,117,240,.12),transparent 35%);
 }
-.welcome-screen.hide{
- opacity:0;
- visibility:hidden;
- pointer-events:none;
+#stars{position:absolute;inset:0}
+.star{
+ position:absolute;background:white;border-radius:50%;
+ animation:twinkle 3s ease-in-out infinite alternate;
 }
-.welcome-box{
- width:100%;
- max-width:430px;
- text-align:center;
- padding:35px 25px;
- border-radius:28px;
- background:var(--surface);
- border:1px solid var(--border);
- box-shadow:0 25px 80px rgba(55,145,205,.2);
- animation:welcomePop .65s ease;
+body.light .star{background:#4e87c1}
+@keyframes twinkle{from{opacity:.15;transform:scale(.7)}to{opacity:.9;transform:scale(1.2)}}
+.nebula{
+ position:absolute;width:430px;height:430px;border-radius:50%;
+ filter:blur(90px);opacity:.17;pointer-events:none;
+ background:#386be9;top:10%;left:-180px;
 }
-@keyframes welcomePop{
- from{opacity:0;transform:translateY(25px) scale(.94)}
- to{opacity:1;transform:translateY(0) scale(1)}
+.nebula.two{background:#a04bd9;top:55%;left:auto;right:-180px}
+body.light .nebula{opacity:.09}
+.planet{
+ position:absolute;border-radius:50%;pointer-events:none;
 }
-.welcome-icon{
- font-size:65px;
- margin-bottom:12px;
+.planet.one{
+ width:100px;height:100px;right:5%;top:18%;
+ background:radial-gradient(circle at 30% 25%,#c9d7ff,#7161ba 48%,#26275e);
+ box-shadow:0 0 65px #7062e955;
+ opacity:.65;
 }
-.welcome-small{
- font-size:10px;
- letter-spacing:2px;
- color:var(--blue);
- font-weight:800;
+.planet.two{
+ width:38px;height:38px;left:5%;top:58%;
+ background:radial-gradient(circle at 30% 30%,#b6f6ff,#4386ba);
+ box-shadow:0 0 35px #4dd9ff66;
+ opacity:.7;
 }
-.welcome-box h1{
- font-size:34px;
- margin:12px 0;
- color:var(--text);
+.planet.one:after{
+ content:"";position:absolute;width:150px;height:35px;
+ border:3px solid #b8aaff88;border-radius:50%;
+ top:32px;left:-25px;transform:rotate(-25deg);
 }
-.welcome-box h1 span{color:var(--blue)}
-.welcome-box h2{
- font-size:20px;
- margin:8px 0;
+
+/* NAVIGATION */
+header{
+ position:sticky;top:0;z-index:100;
+ background:var(--nav);backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--border);
 }
-.welcome-box p{
- color:var(--muted);
- font-size:12px;
- line-height:2;
- margin:12px 0 22px;
+.nav{height:75px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{
+ width:44px;height:44px;border-radius:15px;
+ background:linear-gradient(135deg,#70c9ff,#8675ef);
+ display:grid;place-items:center;font-size:23px;
+ box-shadow:0 0 25px #65a9ff55;
 }
-.telegram-btn,.enter-btn{
- display:block;
- width:100%;
- padding:14px;
- border-radius:13px;
- font-size:13px;
- font-weight:700;
+.brand-name{font:700 16px Poppins}
+.brand-name small{display:block;font-size:9px;color:var(--muted);letter-spacing:2px}
+.nav-links{display:flex;align-items:center;gap:25px}
+.nav-links a{font-size:13px;color:var(--muted);font-weight:600;transition:.2s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-right{display:flex;gap:9px}
+.icon-btn,.menu-btn{
+ border:1px solid var(--border);background:var(--card);
+ color:var(--text);width:40px;height:40px;border-radius:13px;
+ font-size:17px;display:grid;place-items:center
 }
-.telegram-btn{
- background:#229ed9;
- color:white;
- margin-bottom:12px;
- transition:.2s;
+.menu-btn{display:none}
+
+/* BUTTONS */
+.btn{
+ border:0;border-radius:13px;padding:12px 20px;
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ font-weight:700;transition:.25s
 }
-.telegram-btn:hover{transform:translateY(-2px)}
-.enter-btn{
- background:linear-gradient(110deg,#3999d9,#79c9f0);
- color:white;
- border:0;
+.btn:hover{transform:translateY(-3px);filter:brightness(1.1)}
+.primary{
+ color:#07172c;
+ background:linear-gradient(110deg,#83d5ff,#72c5e9,#b4a0ff);
+ box-shadow:0 7px 25px #65b9f544
 }
-.welcome-footer{
- font-size:9px;
- letter-spacing:1px;
- color:var(--muted);
- margin-top:22px;
+.secondary{
+ color:var(--text);background:var(--card);
+ border:1px solid var(--border)
 }
+.small{padding:8px 13px;font-size:12px}
 
 /* HERO */
-.hero{
- max-width:1180px;
- margin:auto;
- padding:70px 22px 55px;
- display:grid;
- grid-template-columns:1.05fr .95fr;
- align-items:center;
- gap:35px;
+.hero{padding:65px 0 52px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px}
+.hero-tag{
+ display:inline-flex;align-items:center;gap:8px;
+ border:1px solid var(--border);background:var(--card);
+ color:var(--cyan);padding:8px 14px;border-radius:30px;
+ font:600 10px Poppins;letter-spacing:1px;margin-bottom:20px
 }
-.pill{
- display:inline-flex;
- align-items:center;
- gap:8px;
- background:var(--surface);
- border:1px solid var(--border);
- padding:9px 15px;
- border-radius:30px;
- color:var(--deep);
- font-size:11px;
- font-weight:700;
+.hero h1{font-size:clamp(42px,6vw,72px);line-height:1.16;font-weight:800}
+.hero h1 span{display:block}
+.hero-sub{font-size:20px;color:var(--blue);font-weight:600;margin:15px 0 8px}
+.hero p.description{color:var(--muted);font-size:16px;line-height:1.9;max-width:500px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.hero-note{margin-top:19px;font-size:12px;color:var(--muted)}
+.hero-art{min-height:340px;display:grid;place-items:center;position:relative}
+.orbit{
+ width:280px;height:280px;border-radius:50%;
+ border:1px solid #8ebdff66;position:relative;
+ display:grid;place-items:center;
+ box-shadow:0 0 65px #5799e91b,inset 0 0 60px #5799e91b;
 }
-.pill i{
- height:8px;
- width:8px;
- border-radius:50%;
- background:#48c99b;
+.orbit:before,.orbit:after{
+ content:"";position:absolute;border:1px solid #8ebdff4a;border-radius:50%;
+ width:360px;height:125px;transform:rotate(-28deg)
 }
-h1{
- font-size:clamp(42px,6vw,68px);
- line-height:1.2;
- letter-spacing:-2px;
- margin:22px 0 17px;
+.orbit:after{transform:rotate(55deg);width:340px;height:120px}
+.orbit-core{
+ width:175px;height:175px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#c1eaff,#647fda 48%,#22295c 90%);
+ display:grid;place-items:center;font-size:75px;
+ box-shadow:0 0 75px #638dff66;
+ animation:planetFloat 5s ease-in-out infinite alternate;
 }
-.gradient{
- background:linear-gradient(90deg,#298ac9,#77c9f1);
- color:transparent;
- background-clip:text;
-}
-.hero-desc{
- font-size:14px;
- color:var(--muted);
- line-height:2;
- max-width:520px;
-}
-.actions{
- display:flex;
- gap:12px;
- flex-wrap:wrap;
- margin-top:27px;
-}
-.btn{
- padding:13px 20px;
- border-radius:13px;
- font-size:12px;
- font-weight:700;
- display:inline-block;
- transition:.25s;
-}
-.btn-main{
- background:linear-gradient(110deg,#3999d9,#79c9f0);
- color:white;
- box-shadow:0 10px 24px #5eafe54a;
-}
-.btn-light{
- background:var(--surface);
- border:1px solid var(--border);
- color:var(--deep);
-}
-.btn:hover{transform:translateY(-3px)}
-.art{
- min-height:350px;
- display:grid;
- place-items:center;
- position:relative;
+@keyframes planetFloat{to{transform:translateY(-12px) rotate(5deg)}}
+.orbit-dot{
+ position:absolute;width:18px;height:18px;border-radius:50%;
+ background:#8ce9ff;box-shadow:0 0 20px #70dcff;
+ top:25px;right:40px
 }
 .art-card{
- width:min(100%,420px);
- padding:27px;
- border-radius:30px;
- background:linear-gradient(145deg,var(--surface),var(--surface2));
- border:1px solid var(--border);
- box-shadow:var(--shadow);
- position:relative;
- overflow:hidden;
+ position:absolute;background:var(--card);backdrop-filter:blur(15px);
+ border:1px solid var(--border);border-radius:16px;padding:12px 15px;
+ box-shadow:var(--shadow);font-size:12px
 }
-.art-card:before{
- content:"";
- position:absolute;
- width:220px;
- height:220px;
- border-radius:50%;
- background:#9cdbff;
- opacity:.35;
- filter:blur(50px);
- right:-60px;
- top:-60px;
-}
-.sky{
- height:185px;
- display:grid;
- place-items:center;
- background:linear-gradient(150deg,#bce8ff,#e8f7ff);
- border-radius:23px;
- position:relative;
- overflow:hidden;
-}
-body.dark .sky{
- background:linear-gradient(150deg,#284f72,#18334d);
-}
-.sky:before,.sky:after{
- content:"";
- position:absolute;
- border-radius:50%;
- background:rgba(255,255,255,.8);
- width:90px;
- height:35px;
- filter:blur(1px);
-}
-.sky:before{top:35px;left:35px}
-.sky:after{right:30px;bottom:40px;width:110px}
-.sun{
- width:88px;
- height:88px;
- border-radius:50%;
- background:linear-gradient(135deg,#fff4b5,#ffd477);
- box-shadow:0 0 55px #fff1a0;
- z-index:1;
-}
-.bird{
- position:absolute;
- font-size:25px;
- z-index:2;
-}
-.bird.one{top:30px;right:80px}
-.bird.two{top:75px;left:85px;font-size:17px}
-.art-card h3{
- text-align:center;
- font-size:19px;
- margin-top:20px;
-}
-.art-card p{
- text-align:center;
- font-size:11px;
- color:var(--muted);
- margin-top:6px;
-}
-.art-bottom{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
- margin-top:20px;
-}
-.art-stat{
- padding:13px;
- background:var(--surface);
- border:1px solid var(--border);
- border-radius:14px;
-}
-.art-stat b{
- display:block;
- font-size:19px;
- color:var(--deep);
-}
-.art-stat span{
- font-size:10px;
- color:var(--muted);
-}
+.art-card strong{display:block;font:600 14px Poppins}
+.art-one{left:-5px;top:38px}
+.art-two{right:-5px;bottom:35px}
+.art-three{left:12px;bottom:20px}
 
-/* SECTIONS */
-.section{
- max-width:1180px;
- margin:auto;
- padding:45px 22px;
+/* PLATFORM SECTION - RIGHT AFTER HERO */
+.platform-section{padding:28px 0 65px}
+.platform-top{
+ display:flex;align-items:end;justify-content:space-between;
+ gap:15px;margin-bottom:22px
 }
-.heading{margin-bottom:23px}
-.eyebrow{
- font-size:10px;
- color:var(--blue);
- font-weight:800;
- letter-spacing:2px;
+.platform-top h2{font-size:27px}
+.platform-top p{font-size:13px;color:var(--muted)}
+.platform-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:15px
 }
-.heading h2{
- font-size:28px;
- margin:7px 0;
+.platform-card{
+ min-height:185px;padding:20px 16px;
+ background:var(--card);backdrop-filter:blur(15px);
+ border:1px solid var(--border);border-radius:21px;
+ position:relative;overflow:hidden;transition:.3s;
+ box-shadow:var(--shadow);
+ display:flex;flex-direction:column;align-items:flex-start;
 }
-.heading p{
- font-size:12px;
- color:var(--muted);
- line-height:1.8;
+.platform-card:before{
+ content:"";position:absolute;top:-55px;right:-50px;
+ width:130px;height:130px;border-radius:50%;
+ background:var(--glow,#4b9eff);filter:blur(60px);opacity:.22
 }
+.platform-card:hover{
+ transform:translateY(-7px);
+ border-color:#72c9ff88;
+ box-shadow:0 15px 40px #419ce52b
+}
+.platform-icon{
+ width:52px;height:52px;border-radius:16px;
+ display:grid;place-items:center;font-size:25px;
+ background:linear-gradient(135deg,#72c9ff30,#9c8bff30);
+ border:1px solid var(--border);margin-bottom:13px
+}
+.platform-card h3{font-size:16px}
+.platform-card p{font-size:12px;color:var(--muted);margin:3px 0 12px}
+.platform-link{
+ color:var(--cyan);font-size:12px;font-weight:700;
+ margin-top:auto
+}
+.platform-link:hover{text-decoration:underline}
+.status{
+ position:absolute;right:12px;top:12px;
+ font-size:9px;color:#7ce6bb;background:#45d69a17;
+ border:1px solid #45d69a44;border-radius:30px;padding:4px 7px
+}
+.status.soon{color:#d5b6ff;background:#9d70e91a;border-color:#a27de955}
+
+/* GENERAL SECTIONS */
 .panel{
- background:var(--surface);
- border:1px solid var(--border);
- border-radius:22px;
- padding:23px;
- box-shadow:var(--shadow);
+ background:var(--card);border:1px solid var(--border);
+ border-radius:25px;padding:25px;box-shadow:var(--shadow);
+ backdrop-filter:blur(12px)
 }
-.dashboard{
- display:grid;
- grid-template-columns:1.15fr .85fr;
- gap:17px;
+.dashboard-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.dash-card{
+ background:var(--bg2);border:1px solid var(--border);
+ padding:19px;border-radius:18px
 }
-.panel h3{
- font-size:15px;
- margin-bottom:8px;
+.dash-icon{font-size:24px}
+.dash-card h3{font-size:15px;margin:7px 0 3px}
+.dash-card p{color:var(--muted);font-size:12px;line-height:1.6}
+.count{font:700 24px Poppins;color:var(--blue)}
+.progress-track{height:7px;background:var(--border);border-radius:20px;margin-top:12px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:.5s}
+
+/* DREAM BOARD */
+.dream-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px}
+.dream-intro{
+ background:linear-gradient(140deg,#182b55,#25235c);
+ border:1px solid #8d9fff35;border-radius:24px;
+ padding:28px;min-height:240px;position:relative;overflow:hidden
 }
-.panel-desc{
- font-size:11px;
- color:var(--muted);
- line-height:1.8;
-}
-.mission{
- background:var(--surface2);
- border:1px solid var(--border);
- padding:20px;
- border-radius:17px;
- margin-top:15px;
-}
-.mission-label{
- font-size:10px;
- color:var(--deep);
- font-weight:800;
- letter-spacing:1px;
-}
-.mission h4{
- font-size:16px;
- margin:10px 0;
-}
-.mission button{
- background:var(--deep);
- color:white;
- border-radius:10px;
- padding:10px 15px;
- font-size:11px;
- font-weight:700;
- margin-top:13px;
-}
-.number{
- font-size:37px;
- font-weight:800;
- color:var(--deep);
- margin-top:17px;
-}
-.track{
- height:9px;
- background:var(--surface2);
- border-radius:20px;
- overflow:hidden;
- margin-top:10px;
-}
-.fill{
- height:100%;
- width:0;
- background:linear-gradient(90deg,#3d9edc,#80d3ee);
- transition:.4s;
-}
-.progress-caption{
- display:flex;
- justify-content:space-between;
- font-size:10px;
- color:var(--muted);
- margin-top:8px;
-}
-.goal-form{
- display:flex;
- gap:9px;
- margin-top:16px;
-}
+body.light .dream-intro{background:linear-gradient(140deg,#d6eaff,#e9e2ff);color:#243b66}
+.dream-intro h3{font-size:25px;margin:13px 0}
+.dream-intro p{font-size:14px;color:var(--muted);line-height:1.8}
+.dream-star{position:absolute;right:8px;bottom:-30px;font-size:110px;opacity:.17}
+.goal-form{display:flex;gap:9px;margin:15px 0}
 .goal-form input{
- min-width:0;
- flex:1;
- padding:12px;
- border-radius:11px;
- background:var(--bg);
- color:var(--text);
- border:1px solid var(--border);
- outline:none;
- font-size:12px;
+ flex:1;min-width:0;padding:12px 14px;border-radius:12px;
+ border:1px solid var(--border);background:var(--bg2);
+ color:var(--text);outline:none
 }
-.goal-form button{
- background:var(--blue);
- color:white;
- border-radius:11px;
- padding:0 17px;
- font-weight:700;
+.goal-list{display:grid;gap:9px}
+.goal-item{
+ display:flex;align-items:center;gap:10px;padding:12px;
+ border:1px solid var(--border);background:var(--bg2);border-radius:12px
 }
-.goal-list{
- list-style:none;
- margin-top:13px;
-}
-.goal-list li{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- padding:11px 0;
- border-bottom:1px solid var(--border);
- font-size:12px;
-}
-.goal-list button{
- border:0;
- background:var(--surface2);
- color:var(--deep);
- padding:6px 9px;
- border-radius:8px;
-}
+.goal-item input{accent-color:#58b8ed;width:17px;height:17px}
+.goal-item span{flex:1;overflow-wrap:anywhere}
+.goal-item.done span{text-decoration:line-through;color:var(--muted)}
+.delete{border:0;background:transparent;color:#ff8298;font-size:19px}
 
-/* PLATFORMS */
-.platforms{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:15px;
+/* JOURNEY CARDS */
+.journey-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.journey-card{
+ padding:24px;background:var(--card);border:1px solid var(--border);
+ border-radius:21px;transition:.25s
 }
-.platform{
- background:var(--surface);
- border:1px solid var(--border);
- border-radius:20px;
- padding:21px 14px;
- text-align:center;
- box-shadow:var(--shadow);
- transition:.25s;
+.journey-card:hover{transform:translateY(-6px);border-color:#71caff77}
+.journey-icon{
+ width:48px;height:48px;border-radius:15px;
+ display:grid;place-items:center;background:var(--bg2);font-size:23px
 }
-.platform:hover{transform:translateY(-5px)}
-.p-icon{
- height:62px;
- width:62px;
- margin:0 auto 13px;
- border-radius:19px;
- background:var(--surface2);
- display:grid;
- place-items:center;
- color:var(--deep);
- font-size:21px;
- font-weight:800;
-}
-.platform h3{font-size:14px}
-.platform p{
- font-size:10px;
- color:var(--muted);
- margin:7px 0 14px;
-}
-.platform a{
- display:block;
- padding:10px;
- background:var(--surface2);
- color:var(--deep);
- border-radius:10px;
- font-size:10px;
- font-weight:700;
-}
+.journey-card h3{font-size:18px;margin:14px 0 5px}
+.journey-card p{font-size:13px;color:var(--muted);line-height:1.8}
 
-/* INSPIRATION */
-.inspire{
- background:linear-gradient(120deg,#d7efff,#f5fbff);
- border:1px solid #fff;
- border-radius:25px;
- padding:32px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:20px;
-}
-body.dark .inspire{
- background:linear-gradient(120deg,#1c3d58,#193047);
- border-color:var(--border);
-}
-.inspire h2{
- font-size:26px;
- margin:10px 0;
-}
-.inspire p{
- font-size:12px;
- line-height:1.9;
- color:var(--muted);
- max-width:680px;
-}
-.inspire-icon{font-size:65px}
-.quote-grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:15px;
-}
+/* QUOTE */
 .quote{
- background:var(--surface);
- border:1px solid var(--border);
- border-radius:18px;
- padding:20px;
- box-shadow:var(--shadow);
+ text-align:center;padding:50px 25px;border:1px solid var(--border);
+ border-radius:26px;background:linear-gradient(120deg,#14264c,#211e4e);
+ box-shadow:var(--shadow)
 }
-.quote strong{
- font-size:28px;
- color:var(--blue);
-}
-.quote p{
- font-size:12px;
- line-height:1.9;
- color:var(--muted);
- margin:8px 0;
-}
+body.light .quote{background:linear-gradient(120deg,#dceeff,#eee8ff);color:#243d65}
+.quote .symbol{font-size:43px;color:var(--cyan)}
+.quote h2{font-size:clamp(23px,4vw,35px);max-width:760px;margin:12px auto 18px}
+.quote p{font-size:13px;color:var(--muted)}
 
 /* FOOTER */
-footer{
- text-align:center;
- padding:38px 20px;
- margin-top:35px;
- background:var(--surface2);
- border-top:1px solid var(--border);
-}
-footer h2{
- color:var(--deep);
- font-size:22px;
-}
-footer p{
- font-size:11px;
- color:var(--muted);
- margin-top:8px;
-}
-.toast{
- position:fixed;
- bottom:22px;
- left:50%;
- z-index:200;
- transform:translate(-50%,100px);
- transition:.3s;
- background:var(--text);
- color:var(--bg);
- padding:12px 20px;
- border-radius:12px;
- font-size:12px;
-}
-.toast.show{transform:translate(-50%,0)}
+footer{border-top:1px solid var(--border);padding:40px 0 25px;text-align:center}
+.footer-brand{font:700 22px Poppins}
+footer p{color:var(--muted);font-size:12px;margin-top:10px}
+.footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:18px}
+.footer-links a{color:var(--muted);font-size:13px}
 
-@media(max-width:850px){
- .hero{
-  grid-template-columns:1fr;
-  padding-top:45px;
+/* WELCOME */
+.overlay{
+ position:fixed;inset:0;z-index:300;background:#030817c9;
+ backdrop-filter:blur(16px);display:grid;place-items:center;padding:18px
+}
+.welcome{
+ width:min(440px,100%);text-align:center;padding:34px 25px;
+ background:linear-gradient(145deg,#111e40,#1c204b);
+ border:1px solid #8baeff44;border-radius:28px;
+ box-shadow:0 25px 100px #0009;animation:appear .5s ease
+}
+body.light .welcome{background:#fff;color:#172d4c}
+@keyframes appear{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:none}}
+.welcome-art{font-size:65px;margin-bottom:12px}
+.welcome h2{font-size:29px}
+.welcome p{color:var(--muted);font-size:14px;line-height:1.8;margin:12px 0 20px}
+.welcome .btn{width:100%;margin-top:10px}
+.telegram{background:#229ed9;color:white}
+.continue{background:linear-gradient(100deg,#7bcfff,#9c8bff);color:#09152d}
+.hidden{display:none!important}
+.toast{
+ position:fixed;z-index:400;bottom:25px;left:50%;
+ transform:translate(-50%,20px);opacity:0;pointer-events:none;
+ background:#182b50;color:white;padding:12px 20px;
+ border-radius:12px;font-size:13px;transition:.3s;
+ max-width:90%;text-align:center
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:900px){
+ .nav-links{
+  display:none;position:absolute;top:75px;left:0;right:0;
+  background:var(--nav);backdrop-filter:blur(18px);
+  padding:20px;flex-direction:column;border-bottom:1px solid var(--border)
  }
- .dashboard{grid-template-columns:1fr}
- .platforms{grid-template-columns:repeat(2,1fr)}
+ .nav-links.open{display:flex}
+ .menu-btn{display:grid}
+ .platform-grid{grid-template-columns:repeat(2,1fr)}
+ .hero-grid{grid-template-columns:1fr;text-align:center}
+ .hero p.description{margin:auto}
+ .hero-actions{justify-content:center}
+ .hero-art{min-height:310px}
+ .dream-grid{grid-template-columns:1fr}
 }
 @media(max-width:600px){
- .nav{padding:12px 16px}
- .logo{font-size:18px}
- .menu{display:block}
- .nav-right{gap:9px}
- .links{
-  display:none;
-  position:absolute;
-  top:62px;
-  left:12px;
-  right:12px;
-  background:var(--surface);
-  padding:18px;
-  border-radius:15px;
-  box-shadow:var(--shadow);
-  flex-direction:column;
-  align-items:stretch;
- }
- .links.open{display:flex}
- .hero{padding:42px 18px 25px}
- h1{font-size:43px}
- .hero-desc{font-size:12px}
- .section{padding:36px 17px}
- .heading h2{font-size:24px}
- .platforms{gap:10px}
- .platform{padding:16px 9px}
- .inspire{padding:23px}
- .inspire h2{font-size:21px}
- .inspire-icon{display:none}
- .quote-grid{grid-template-columns:1fr}
+ .section{padding:58px 0}
+ .hero{padding:55px 0 30px}
+ .hero h1{font-size:48px}
+ .hero-sub{font-size:17px}
+ .hero p.description{font-size:14px}
+ .hero-art{min-height:280px}
+ .orbit{width:220px;height:220px}
+ .orbit-core{width:135px;height:135px;font-size:58px}
+ .orbit:before,.orbit:after{width:290px;height:100px}
+ .platform-top{align-items:flex-start;flex-direction:column}
+ .platform-grid{gap:10px}
+ .platform-card{padding:15px;min-height:174px}
+ .platform-icon{width:44px;height:44px;font-size:22px}
+ .platform-card h3{font-size:14px}
+ .platform-card p{font-size:11px}
+ .dashboard-grid,.journey-grid{grid-template-columns:1fr}
  .panel{padding:17px}
- .welcome-box{padding:28px 19px}
- .welcome-box h1{font-size:30px}
+ .brand-name{font-size:14px}
+ .brand-name small{font-size:8px}
+ .art-one{left:-5px;top:15px}
+ .art-two{right:-5px;bottom:20px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
 
 <body>
+<div class="space">
+ <div class="nebula"></div><div class="nebula two"></div>
+ <div id="stars"></div>
+ <div class="planet one"></div><div class="planet two"></div>
+</div>
 
 <!-- WELCOME POPUP -->
-<div class="welcome-screen" id="welcomeScreen">
- <div class="welcome-box">
-  <div class="welcome-icon">☁️✨</div>
-  <div class="welcome-small">WELCOME TO YOUR DREAM WORLD</div>
-  <h1>Sapno ki <span>Udaan</span></h1>
-  <h2>आपका स्वागत है! 💙</h2>
-  <p>
-   जहाँ हौसले उड़ान भरते हैं!
-   आइए, अपने सपनों को नई दिशा दें
-   और एक खूबसूरत शुरुआत करें।
-  </p>
-
-  <a class="telegram-btn"
-     href="https://t.me/+pIIqwJ1lwVwyZWFl"
-     target="_blank"
-     rel="noopener">
-     ✈️ Join Our Telegram
-  </a>
-
-  <button class="enter-btn" onclick="enterWebsite()">
-   आगे बढ़ें →
-  </button>
-
-  <div class="welcome-footer">
-   YOUR DREAMS. YOUR FUTURE. YOUR UDAAN.
-  </div>
+<div class="overlay" id="welcomeScreen">
+ <div class="welcome">
+  <div class="welcome-art">🌌✨</div>
+  <div class="eyebrow">WELCOME TO YOUR UNIVERSE</div>
+  <h2>Sapno ki <span class="gradient">Udaan</span></h2>
+  <p>आपका स्वागत है! 💙<br>यहाँ हर सपना एक नई शुरुआत है। अपनी मंज़िल की ओर पहला कदम बढ़ाओ।</p>
+  <a class="btn telegram" href="https://t.me/+pIIqwJ1lwVwyZWFl" target="_blank" rel="noopener">✈️ Join Our Telegram</a>
+  <button class="btn continue" onclick="enterWebsite()">आगे बढ़ें →</button>
  </div>
 </div>
 
-<!-- HEADER -->
 <header>
- <nav class="nav">
-  <a href="#home" class="logo">Sapno ki <span>Udaan.</span></a>
-
+ <div class="container nav">
+  <a class="brand" href="#home">
+   <div class="logo">🌌</div>
+   <div class="brand-name">Sapno ki Udaan<small>EXPLORE YOUR UNIVERSE</small></div>
+  </a>
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">Home</a>
+   <a href="#platforms">Platforms</a>
+   <a href="#journey">My Journey</a>
+   <a href="#dreams">My Dreams</a>
+  </nav>
   <div class="nav-right">
-   <div class="links" id="links">
-    <a href="#home">Home</a>
-    <a href="#journey">My Journey</a>
-    <a href="#platforms">Platforms</a>
-    <a href="#inspiration">Inspiration</a>
-   </div>
-
-   <button class="theme" id="themeBtn"
-    onclick="toggleTheme()" aria-label="Change theme">☀️</button>
-
-   <button class="menu" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+   <button class="icon-btn" id="themeToggle" aria-label="Change theme">☀️</button>
+   <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu">☰</button>
   </div>
- </nav>
+ </div>
 </header>
 
 <main>
-
 <!-- HERO -->
 <section class="hero" id="home">
- <div>
-  <div class="pill"><i></i> तुम्हारे सुनहरे कल की शुरुआत</div>
+ <div class="container hero-grid">
+  <div>
+   <div class="hero-tag">✦ A UNIVERSE FULL OF POSSIBILITIES</div>
+   <h1>सपनों की <span class="gradient">नई उड़ान।</span></h1>
+   <div class="hero-sub">जहाँ हौसले उड़ान भरते हैं!</div>
+   <p class="description">अपनी सोच को नई दिशा दो, अपनी क्षमताओं को पहचानो और हर दिन अपने भविष्य की ओर एक कदम बढ़ाओ।</p>
+   <div class="hero-actions">
+    <a href="#platforms" class="btn primary">Explore Platforms ↗</a>
+    <a href="#dreams" class="btn secondary">My Dream Board ✨</a>
+   </div>
+   <div class="hero-note">✦ DREAM BEYOND LIMITS • GROW EVERY DAY</div>
+  </div>
 
-  <h1>
-   सपने देखो।<br>
-   <span class="gradient">आगे बढ़ो।</span><br>
-   उड़ान भरो।
-  </h1>
-
-  <p class="hero-desc">
-   हर बड़ी मंज़िल की शुरुआत एक छोटे कदम से होती है।
-   खुद पर भरोसा रखो, सीखते रहो और अपने सपनों को
-   हकीकत बनाने की ओर बढ़ते रहो।
-  </p>
-
-  <div class="actions">
-   <a href="#journey" class="btn btn-main">मेरी शुरुआत करें →</a>
-   <a href="#platforms" class="btn btn-light">Explore Platforms</a>
+  <div class="hero-art">
+   <div class="orbit">
+    <div class="orbit-core">🪐</div>
+    <div class="orbit-dot"></div>
+   </div>
+   <div class="art-card art-one">🌟 <strong>Dream Big</strong>सोच को ऊँचा रखो</div>
+   <div class="art-card art-two">🚀 <strong>Keep Growing</strong>आगे बढ़ते रहो</div>
+   <div class="art-card art-three">💫 Believe in yourself</div>
   </div>
  </div>
+</section>
 
- <div class="art">
-  <div class="art-card">
-   <div class="sky">
-    <div class="sun"></div>
-    <span class="bird one">✦</span>
-    <span class="bird two">✧</span>
+<!-- PLATFORMS RIGHT BELOW HERO -->
+<section class="platform-section" id="platforms">
+ <div class="container">
+  <div class="platform-top">
+   <div>
+    <div class="eyebrow">YOUR LEARNING UNIVERSE</div>
+    <h2>Explore <span class="gradient">Platforms</span> 🚀</h2>
+    <p>अपनी सीखने की यात्रा के लिए अपनी पसंद का प्लेटफॉर्म चुनो।</p>
+   </div>
+   <a href="#journey" class="btn secondary small">My Journey →</a>
+  </div>
+
+  <div class="platform-grid">
+   <div class="platform-card" style="--glow:#65b9ff">
+    <span class="status">LIVE</span>
+    <div class="platform-icon">🎓</div>
+    <h3>Physics Wallah</h3>
+    <p>Learn & Explore</p>
+    <a class="platform-link" href="https://www.pw.live/" target="_blank" rel="noopener">Open Platform ↗</a>
    </div>
 
-   <h3>तुम्हारा भविष्य तुम्हारा इंतज़ार कर रहा है।</h3>
-   <p>हर दिन एक नई उम्मीद, हर कदम एक नई मंज़िल।</p>
+   <div class="platform-card" style="--glow:#a68bff">
+    <span class="status soon">ADD LINK</span>
+    <div class="platform-icon">📚</div>
+    <h3>Selection Way</h3>
+    <p>Learning Resources</p>
+    <a class="platform-link" href="#" onclick="showToast('Selection Way का असली लिंक अभी जोड़ना बाकी है।');return false">Coming Soon</a>
+   </div>
 
-   <div class="art-bottom">
-    <div class="art-stat">
-     <b>01</b>
-     <span>नई शुरुआत</span>
-    </div>
-    <div class="art-stat">
-     <b>∞</b>
-     <span>अनगिनत सपने</span>
-    </div>
+   <div class="platform-card" style="--glow:#39d9d0">
+    <span class="status soon">ADD LINK</span>
+    <div class="platform-icon">🌍</div>
+    <h3>RWA</h3>
+    <p>Explore & Learn</p>
+    <a class="platform-link" href="#" onclick="showToast('RWA का असली लिंक अभी जोड़ना बाकी है।');return false">Coming Soon</a>
+   </div>
+
+   <div class="platform-card" style="--glow:#f2ad67">
+    <span class="status soon">ADD LINK</span>
+    <div class="platform-icon">✨</div>
+    <h3>Futurekul</h3>
+    <p>Your Next Learning Space</p>
+    <a class="platform-link" href="https://study-orbit-futurekul-dp36lmvrpwor.edgeone.dev/" target="_blank" rel="noopener">Open Platform ↗</a>
    </div>
   </div>
  </div>
 </section>
 
-<!-- MY JOURNEY -->
+<!-- PERSONAL DASHBOARD -->
 <section class="section" id="journey">
- <div class="heading">
-  <div class="eyebrow">YOUR PERSONAL SPACE</div>
-  <h2>तुम्हारा सफर 💙</h2>
-  <p>अपने लक्ष्य तय करो और हर दिन अपनी प्रगति को महसूस करो।</p>
- </div>
-
- <div class="dashboard">
+ <div class="container">
+  <div class="heading">
+   <div class="eyebrow">YOUR PERSONAL SPACE</div>
+   <h2>तुम्हारा <span class="gradient">आज का सफर</span></h2>
+   <p>हर दिन एक नया मौका, हर कदम एक नई उपलब्धि।</p>
+  </div>
   <div class="panel">
-   <h3>🌟 आज का संकल्प</h3>
-   <p class="panel-desc">
-    आज अपने भविष्य के लिए एक अच्छा कदम उठाओ।
-   </p>
-
-   <div class="mission">
-    <div class="mission-label">TODAY'S CHALLENGE</div>
-    <h4 id="missionText">
-     आज अपने लक्ष्य के लिए 30 मिनट समर्पित करो।
-    </h4>
-    <p class="panel-desc">
-     निरंतर प्रयास ही आगे बढ़ने का रास्ता है।
-    </p>
-    <button onclick="completeMission()">
-     मैंने आज का संकल्प पूरा किया ✓
-    </button>
+   <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:20px">
+    <h3>Welcome, Dreamer! 💙</h3>
+    <span style="color:var(--muted);font-size:13px" id="todayDate"></span>
+   </div>
+   <div class="dashboard-grid">
+    <div class="dash-card">
+     <div class="dash-icon">🎯</div>
+     <h3>आज का मिशन</h3>
+     <p id="dailyTask">आज अपने लक्ष्य की ओर एक कदम बढ़ाओ।</p>
+     <button class="btn primary small" id="taskDone" style="margin-top:13px">पूरा किया ✓</button>
+    </div>
+    <div class="dash-card">
+     <div class="dash-icon">🌱</div>
+     <h3>मेरी प्रगति</h3>
+     <div class="count"><span id="progressNumber">0</span>%</div>
+     <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+     <p>छोटी कोशिशें बड़ी मंज़िल बनाती हैं।</p>
+    </div>
+    <div class="dash-card">
+     <div class="dash-icon">🌟</div>
+     <h3>मेरे सपने</h3>
+     <div class="count" id="goalCount">0</div>
+     <p>तुम्हारे Dream Board में जोड़े गए सपने।</p>
+     <a class="btn secondary small" href="#dreams" style="margin-top:13px">View Dreams →</a>
+    </div>
    </div>
   </div>
-
-  <div class="panel">
-   <h3>🏆 मेरी उपलब्धियाँ</h3>
-   <p class="panel-desc">
-    तुम्हारे पूरे किए गए संकल्पों का सफर।
-   </p>
-
-   <div class="number" id="progressCount">0%</div>
-   <div class="track">
-    <div class="fill" id="progressBar"></div>
-   </div>
-
-   <div class="progress-caption">
-    <span>शुरुआत</span>
-    <span id="progressLabel">0 संकल्प पूरे</span>
-   </div>
-  </div>
- </div>
-
- <div class="panel" style="margin-top:17px">
-  <h3>☁️ मेरे सपने</h3>
-  <p class="panel-desc">
-   वह सपना लिखो जिसे तुम एक दिन पूरा करना चाहते हो।
-  </p>
-
-  <div class="goal-form">
-   <input id="goalInput" maxlength="100" placeholder="मेरा सपना है...">
-   <button onclick="addGoal()">जोड़ें +</button>
-  </div>
-
-  <ul class="goal-list" id="goalList"></ul>
  </div>
 </section>
 
-<!-- PLATFORMS -->
-<section class="section" id="platforms">
- <div class="heading">
-  <div class="eyebrow">LEARNING PARTNERS</div>
-  <h2>तुम्हारी पसंद, तुम्हारी पढ़ाई 📚</h2>
-  <p>अपने पसंदीदा प्लेटफॉर्म तक आसानी से पहुँचो।</p>
+<!-- DREAM BOARD -->
+<section class="section" id="dreams">
+ <div class="container">
+  <div class="heading">
+   <div class="eyebrow">YOUR FUTURE, YOUR STORY</div>
+   <h2>My <span class="gradient">Dream Board</span> ✨</h2>
+   <p>अपने सपनों को लिखो और उन्हें पूरा करने की दिशा में आगे बढ़ो।</p>
+  </div>
+  <div class="dream-grid">
+   <div class="dream-intro">
+    <div class="eyebrow">DREAM WITHOUT LIMITS</div>
+    <h3>तुम्हारी कहानी अभी बाकी है।</h3>
+    <p>अपने लक्ष्य को पहचानो। अपनी मेहनत पर भरोसा रखो। हर दिन अपनी कहानी का एक नया पन्ना लिखो।</p>
+    <div class="dream-star">✦</div>
+   </div>
+   <div class="panel">
+    <h3>🌠 मेरे सपने</h3>
+    <p style="font-size:13px;color:var(--muted);margin-top:5px">अपना सपना यहाँ लिखो।</p>
+    <form class="goal-form" id="goalForm">
+     <input id="goalInput" maxlength="100" placeholder="मेरा सपना है..." required>
+     <button class="btn primary" type="submit">+ Add</button>
+    </form>
+    <div class="goal-list" id="goalList"></div>
+   </div>
+  </div>
  </div>
+</section>
 
- <div class="platforms">
-
-  <div class="platform">
-   <div class="p-icon">PW</div>
-   <h3>Physics Wallah</h3>
-   <p>सीखने का नया अनुभव</p>
-   <a href="https://www.pw.live/" target="_blank" rel="noopener">
-    Visit Platform ↗
-   </a>
+<!-- JOURNEY -->
+<section class="section">
+ <div class="container">
+  <div class="heading">
+   <div class="eyebrow">YOUR NEXT LEVEL</div>
+   <h2>अपनी उड़ान के <span class="gradient">तीन कदम</span></h2>
+   <p>एक बेहतर भविष्य बनाने की शुरुआत आज से करो।</p>
   </div>
-
-  <div class="platform">
-   <div class="p-icon">SW</div>
-   <h3>Selection Way</h3>
-   <p>अपने लक्ष्य की ओर</p>
-   <a href="#" onclick="placeholder(event)">
-    Visit Platform ↗
-   </a>
+  <div class="journey-grid">
+   <div class="journey-card">
+    <div class="journey-icon">🔭</div>
+    <h3>अपनी दिशा पहचानो</h3>
+    <p>जानो कि तुम्हें क्या पसंद है और तुम अपने भविष्य में क्या करना चाहते हो।</p>
+   </div>
+   <div class="journey-card">
+    <div class="journey-icon">📘</div>
+    <h3>सीखते रहो</h3>
+    <p>हर दिन कुछ नया सीखो और अपनी जानकारी को लगातार बढ़ाते रहो।</p>
+   </div>
+   <div class="journey-card">
+    <div class="journey-icon">🌌</div>
+    <h3>खुद पर भरोसा रखो</h3>
+    <p>अपनी प्रगति को पहचानो। छोटे कदम भी तुम्हें आगे ले जाते हैं।</p>
+   </div>
   </div>
-
-  <div class="platform">
-   <div class="p-icon">RWA</div>
-   <h3>RWA</h3>
-   <p>सीखने का एक और रास्ता</p>
-   <a href="#" onclick="placeholder(event)">
-    Visit Platform ↗
-   </a>
-  </div>
-
-  <div class="platform">
-   <div class="p-icon">E</div>
-   <h3>Eduteria</h3>
-   <p>आगे बढ़ने का अवसर</p>
-   <a href="#" onclick="placeholder(event)">
-    Visit Platform ↗
-   </a>
-  </div>
-
  </div>
 </section>
 
 <!-- INSPIRATION -->
-<section class="section" id="inspiration">
- <div class="inspire">
-  <div>
-   <div class="eyebrow">A LITTLE INSPIRATION</div>
-
-   <h2>
-    तुममें वो सब करने की क्षमता है,
-    जिसका तुम सपना देखते हो।
-   </h2>
-
-   <p>
-    रास्ता आसान हो या मुश्किल, अपनी कोशिश जारी रखो।
-    दूसरों से अपनी तुलना मत करो। हर दिन खुद का
-    बेहतर रूप बनने की कोशिश करो।
-   </p>
-
-   <a href="#journey" class="btn btn-main" style="margin-top:18px">
-    आज से शुरुआत करो →
-   </a>
-  </div>
-
-  <div class="inspire-icon">☁️✨</div>
- </div>
-</section>
-
-<!-- THOUGHTS -->
 <section class="section">
- <div class="heading">
-  <div class="eyebrow">THOUGHTS THAT MATTER</div>
-  <h2>कुछ बातें दिल से 💫</h2>
-  <p>याद रखना, तुम्हारी कोशिश कभी छोटी नहीं होती।</p>
- </div>
-
- <div class="quote-grid">
+ <div class="container">
   <div class="quote">
-   <strong>“</strong>
-   <p>मंज़िल उन्हीं को मिलती है जो शुरुआत करने का साहस रखते हैं।</p>
-  </div>
-
-  <div class="quote">
-   <strong>“</strong>
-   <p>हर नया दिन खुद को बेहतर बनाने का एक नया मौका है।</p>
-  </div>
-
-  <div class="quote">
-   <strong>“</strong>
-   <p>अपने सपनों को समय दो, मेहनत करो और खुद पर विश्वास रखो।</p>
+   <div class="symbol">✦</div>
+   <div class="eyebrow">A MESSAGE FROM THE UNIVERSE</div>
+   <h2 id="quoteText">तुम्हारे सपनों की कोई सीमा नहीं, बस शुरुआत करने का साहस रखो।</h2>
+   <p id="quoteAuthor">— Sapno ki Udaan 💙</p>
+   <button class="btn primary" id="newQuote" style="margin-top:22px">New Inspiration ✨</button>
   </div>
  </div>
 </section>
-
 </main>
 
-<!-- FOOTER -->
 <footer>
- <h2>Sapno ki Udaan ✨</h2>
- <p>जहाँ हौसले उड़ान भरते हैं!</p>
- <p>तुम्हारी उड़ान, तुम्हारी पहचान।</p>
- <p style="margin-top:16px">
-  © <span id="year"></span> Sapno ki Udaan
- </p>
+ <div class="container">
+  <div class="footer-brand gradient">Sapno ki Udaan 🌌</div>
+  <p>जहाँ हौसले उड़ान भरते हैं!</p>
+  <div class="footer-links">
+   <a href="#home">Home</a>
+   <a href="#platforms">Platforms</a>
+   <a href="#journey">My Journey</a>
+   <a href="#dreams">My Dreams</a>
+   <a href="https://t.me/+pIIqwJ1lwVwyZWFl" target="_blank" rel="noopener">Telegram</a>
+  </div>
+  <p>Made with 💙 for every dreamer.</p>
+  <p>© <span id="year"></span> Sapno ki Udaan. All rights reserved.</p>
+ </div>
 </footer>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const $=id=>document.getElementById(id);
-
-/* WELCOME POPUP */
+// WELCOME
 function enterWebsite(){
- const screen=$('welcomeScreen');
- screen.classList.add('hide');
+ document.getElementById('welcomeScreen').classList.add('hidden');
 }
 
-/* THEME */
-function applyTheme(theme){
- document.body.classList.toggle('dark',theme==='dark');
- $('themeBtn').textContent=theme==='dark'?'🌙':'☀️';
- localStorage.setItem('sduTheme',theme);
+// THEME
+const savedTheme=localStorage.getItem('sduTheme');
+if(savedTheme==='light')document.body.classList.add('light');
+
+function updateThemeIcon(){
+ document.getElementById('themeToggle').textContent=
+ document.body.classList.contains('light')?'🌙':'☀️';
 }
+updateThemeIcon();
 
-function toggleTheme(){
- applyTheme(
-  document.body.classList.contains('dark')?'light':'dark'
- );
-}
+document.getElementById('themeToggle').addEventListener('click',()=>{
+ document.body.classList.toggle('light');
+ localStorage.setItem('sduTheme',
+  document.body.classList.contains('light')?'light':'dark');
+ updateThemeIcon();
+});
 
-applyTheme(localStorage.getItem('sduTheme')||'light');
-
-/* MOBILE MENU */
-function toggleMenu(){
- $('links').classList.toggle('open');
-}
-
-document.querySelectorAll('.links a').forEach(a=>{
+// MOBILE MENU
+document.getElementById('menuToggle').addEventListener('click',()=>{
+ document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(a=>{
  a.addEventListener('click',()=>{
-  $('links').classList.remove('open');
+  document.getElementById('navLinks').classList.remove('open');
  });
 });
 
-/* DAILY CHALLENGE */
-const challenges=[
- "आज अपने लक्ष्य के लिए 30 मिनट समर्पित करो।",
- "आज कुछ नया सीखो और उसे समझने की कोशिश करो।",
- "आज अपने सपने की दिशा में एक कदम बढ़ाओ।",
- "आज अपने समय का सही उपयोग करो।",
- "आज खुद को कल से बेहतर बनाने की कोशिश करो।",
- "आज अपनी पसंद की चीज़ में कुछ नया सीखो।",
- "आज अपने लक्ष्य को याद करो और उस पर काम करो।"
-];
-
-$('missionText').textContent=challenges[new Date().getDay()];
-
-/* PROGRESS */
-let missions=Number(localStorage.getItem('sduMissions')||0);
-
-function updateProgress(){
- const percent=Math.min(missions*10,100);
- $('progressCount').textContent=percent+'%';
- $('progressBar').style.width=percent+'%';
- $('progressLabel').textContent=missions+' संकल्प पूरे';
+// STARS
+const stars=document.getElementById('stars');
+for(let i=0;i<100;i++){
+ const s=document.createElement('span');
+ s.className='star';
+ const size=Math.random()*2.5+1;
+ s.style.width=size+'px';
+ s.style.height=size+'px';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.animationDelay=Math.random()*4+'s';
+ s.style.animationDuration=(2+Math.random()*4)+'s';
+ stars.appendChild(s);
 }
 
-function completeMission(){
- const today=new Date().toDateString();
+// DATE
+const now=new Date();
+document.getElementById('todayDate').textContent=
+ now.toLocaleDateString('hi-IN',{
+  weekday:'long',day:'numeric',month:'long',year:'numeric'
+ });
+document.getElementById('year').textContent=now.getFullYear();
 
- if(localStorage.getItem('sduLastMission')===today){
-  showToast('आज का संकल्प पहले ही पूरा हो चुका है 💙');
+// DAILY TASK
+const tasks=[
+ 'आज 20 मिनट कुछ नया सीखो।',
+ 'अपने लक्ष्य के लिए एक छोटा कदम उठाओ।',
+ 'आज कुछ नया पढ़ो और समझो।',
+ 'जो सीखा है उसे दोहराओ।',
+ 'अपने अगले लक्ष्य की योजना बनाओ।',
+ 'आज अपनी किसी एक क्षमता को बेहतर बनाओ।',
+ 'खुद की प्रगति को पहचानो।'
+];
+const dayKey=new Date().toISOString().slice(0,10);
+document.getElementById('dailyTask').textContent=tasks[now.getDay()];
+
+let progress=Number(localStorage.getItem('sduProgress')||0);
+function updateProgress(){
+ document.getElementById('progressNumber').textContent=progress;
+ document.getElementById('progressFill').style.width=progress+'%';
+}
+updateProgress();
+
+const taskButton=document.getElementById('taskDone');
+if(localStorage.getItem('sduCompletedDay')===dayKey){
+ taskButton.textContent='आज पूरा हो गया ✓';
+ taskButton.disabled=true;
+}
+
+taskButton.addEventListener('click',()=>{
+ if(localStorage.getItem('sduCompletedDay')===dayKey)return;
+ progress=Math.min(100,progress+10);
+ localStorage.setItem('sduProgress',progress);
+ localStorage.setItem('sduCompletedDay',dayKey);
+ updateProgress();
+ taskButton.textContent='आज पूरा हो गया ✓';
+ taskButton.disabled=true;
+ showToast('शानदार! आज का मिशन पूरा हुआ 💙');
+});
+
+// DREAM BOARD
+let goals=[];
+try{
+ goals=JSON.parse(localStorage.getItem('sduGoals')||'[]');
+ if(!Array.isArray(goals))goals=[];
+}catch(e){goals=[]}
+
+function renderGoals(){
+ const list=document.getElementById('goalList');
+ list.innerHTML='';
+ document.getElementById('goalCount').textContent=goals.length;
+
+ if(!goals.length){
+  const empty=document.createElement('p');
+  empty.textContent='अभी कोई सपना नहीं जोड़ा गया। पहला सपना लिखो! ✨';
+  empty.style.color='var(--muted)';
+  empty.style.fontSize='13px';
+  list.appendChild(empty);
   return;
  }
 
- missions++;
- localStorage.setItem('sduMissions',missions);
- localStorage.setItem('sduLastMission',today);
+ goals.forEach((goal,index)=>{
+  const item=document.createElement('div');
+  item.className='goal-item'+(goal.done?' done':'');
+  const check=document.createElement('input');
+  check.type='checkbox';
+  check.checked=!!goal.done;
+  check.setAttribute('aria-label','सपना पूरा हुआ');
+  check.addEventListener('change',()=>{
+   goals[index].done=check.checked;
+   saveGoals();
+  });
 
- updateProgress();
- showToast('शानदार! आज का संकल्प पूरा हुआ 🏆');
+  const label=document.createElement('span');
+  label.textContent=goal.text;
+
+  const del=document.createElement('button');
+  del.className='delete';
+  del.textContent='×';
+  del.type='button';
+  del.setAttribute('aria-label','सपना हटाएं');
+  del.addEventListener('click',()=>{
+   goals.splice(index,1);
+   saveGoals();
+  });
+
+  item.append(check,label,del);
+  list.appendChild(item);
+ });
 }
-
-/* DREAM BOARD */
-let goals=JSON.parse(localStorage.getItem('sduGoals')||'[]');
-
 function saveGoals(){
  localStorage.setItem('sduGoals',JSON.stringify(goals));
  renderGoals();
 }
-
-function renderGoals(){
- const list=$('goalList');
- list.innerHTML='';
-
- goals.forEach((goal,index)=>{
-  const li=document.createElement('li');
-  const span=document.createElement('span');
-  span.textContent='✦ '+goal;
-
-  const button=document.createElement('button');
-  button.textContent='हटाएँ';
-
-  button.onclick=()=>{
-   goals.splice(index,1);
-   saveGoals();
-  };
-
-  li.append(span,button);
-  list.appendChild(li);
- });
-}
-
-function addGoal(){
- const value=$('goalInput').value.trim();
-
- if(!value){
-  showToast('पहले अपना सपना लिखो ✨');
-  return;
- }
-
- if(goals.length>=10){
-  showToast('अभी 10 सपने तक जोड़ सकते हो।');
-  return;
- }
-
- goals.push(value);
- $('goalInput').value='';
+document.getElementById('goalForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const input=document.getElementById('goalInput');
+ const value=input.value.trim();
+ if(!value)return;
+ goals.push({text:value,done:false});
  saveGoals();
+ input.value='';
+ showToast('तुम्हारा सपना जोड़ दिया गया! 🌟');
+});
+renderGoals();
 
- showToast('तुम्हारा सपना जुड़ गया 💙');
-}
-
-$('goalInput').addEventListener('keydown',e=>{
- if(e.key==='Enter')addGoal();
+// INSPIRATION
+const quotes=[
+ ['तुम्हारे सपनों की कोई सीमा नहीं, बस शुरुआत करने का साहस रखो।','— Sapno ki Udaan 💙'],
+ ['हर नया दिन अपनी कहानी बदलने का एक नया मौका है।','— A New Beginning ✨'],
+ ['मंज़िल तक पहुँचने से पहले हर कदम तुम्हें कुछ सिखाता है।','— Keep Growing 🌱'],
+ ['तुम्हारी सबसे बड़ी ताकत तुम्हारा खुद पर विश्वास है।','— Believe in Yourself 🌌'],
+ ['बड़े सपने देखो और उन्हें पूरा करने की दिशा में छोटे कदम उठाओ।','— Dream Big 🌟']
+];
+document.getElementById('newQuote').addEventListener('click',()=>{
+ const q=quotes[Math.floor(Math.random()*quotes.length)];
+ document.getElementById('quoteText').textContent=q[0];
+ document.getElementById('quoteAuthor').textContent=q[1];
 });
 
-/* TOAST MESSAGE */
+// TOAST
+let toastTimer;
 function showToast(message){
- $('toast').textContent=message;
- $('toast').classList.add('show');
-
- clearTimeout(window.toastTimer);
-
- window.toastTimer=setTimeout(()=>{
-  $('toast').classList.remove('show');
- },2500);
+ const toast=document.getElementById('toast');
+ toast.textContent=message;
+ toast.classList.add('show');
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>toast.classList.remove('show'),2600);
 }
-
-/* PLATFORM PLACEHOLDERS */
-function placeholder(e){
- e.preventDefault();
- showToast('इस प्लेटफॉर्म का सही लिंक अभी जोड़ना बाकी है।');
-}
-
-/* FOOTER YEAR */
-$('year').textContent=new Date().getFullYear();
-
-/* INITIALIZE */
-updateProgress();
-renderGoals();
 </script>
-
 </body>
 </html>
