@@ -6,706 +6,528 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
 <title>Sapno ki Udaan | NEXTHOPE</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg:#080808;
-  --gold:#ffce32;
-  --gold2:#ffe58a;
-  --text:#fff;
-  --muted:#aaa69a;
-  --border:rgba(255,206,50,.28);
+:root{
+--bg:#080808;
+--card:#15140f;
+--text:#fff;
+--muted:#aaa69a;
+--gold:#ffca28;
+--gold2:#ffe58a;
+--border:rgba(255,202,40,.28);
+--green:#28d9a0;
 }
-
+body.light{
+--bg:#fffaf0;
+--card:#fff;
+--text:#171717;
+--muted:#777;
+--border:rgba(190,140,20,.3);
+}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-
 body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:'Hind Siliguri',sans-serif;
-  overflow-x:hidden;
+background:var(--bg);
+color:var(--text);
+font-family:'Hind Siliguri',sans-serif;
+overflow-x:hidden;
 }
-
 a{text-decoration:none;color:inherit}
+.container{width:92%;max-width:1150px;margin:auto}
 
+/* STARS */
 .space{
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-  background:
-  radial-gradient(circle at 15% 20%,#d59b1515,transparent 30%),
-  radial-gradient(circle at 85% 65%,#ffcb2412,transparent 30%);
+position:fixed;inset:0;z-index:-2;pointer-events:none;
+background:radial-gradient(ellipse at 10% 30%,#8a640d20,transparent 40%),
+radial-gradient(ellipse at 90% 70%,#8a640d18,transparent 40%);
 }
-
+#stars{position:absolute;inset:0}
 .star{
-  position:absolute;
-  background:#ffdc71;
-  border-radius:50%;
-  animation:twinkle 3s infinite alternate;
+position:absolute;background:#ffdc76;border-radius:50%;
+box-shadow:0 0 8px #ffcf4c;
+animation:twinkle 3s infinite alternate;
 }
-
 @keyframes twinkle{
-  from{opacity:.15;transform:scale(.7)}
-  to{opacity:.9;transform:scale(1.3)}
-}
-
-/* HEADER */
-
-header{
-  position:sticky;
-  top:0;
-  z-index:100;
-  background:rgba(8,8,8,.94);
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--border);
-}
-
-.nav{
-  width:min(1160px,92%);
-  margin:auto;
-  min-height:105px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:13px;
-}
-
-.brand-logo{
-  width:70px;
-  height:70px;
-  border-radius:50%;
-  border:2px solid var(--gold);
-  padding:5px;
-  object-fit:contain;
-  box-shadow:0 0 25px #ffce3244;
-}
-
-.brand-name{
-  font:800 27px Poppins;
-  letter-spacing:-1px;
-}
-
-.brand-name span{color:var(--gold)}
-
-.nav-right{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.icon-btn{
-  width:55px;
-  height:55px;
-  border-radius:50%;
-  background:#17150e;
-  border:1px solid var(--border);
-  color:var(--gold);
-  font-size:24px;
-  cursor:pointer;
-}
-
-.telegram{
-  background:linear-gradient(120deg,var(--gold2),var(--gold));
-  color:#171000;
-  padding:16px 24px;
-  border-radius:40px;
-  font-weight:800;
-  font-size:17px;
-}
-
-/* PLATFORMS */
-
-.container{
-  width:min(1160px,92%);
-  margin:auto;
-}
-
-.platform-section{
-  padding:55px 0 80px;
-}
-
-.section-heading{
-  text-align:center;
-  margin-bottom:38px;
-}
-
-.eyebrow{
-  font:600 12px Poppins;
-  letter-spacing:4px;
-  color:var(--gold);
-}
-
-.section-heading h2{
-  font-size:38px;
-  margin:10px 0;
-}
-
-.gradient{
-  background:linear-gradient(100deg,#fff0a5,#ffcb24,#fff0a5);
-  background-clip:text;
-  -webkit-background-clip:text;
-  color:transparent;
-}
-
-.section-heading p{
-  color:var(--muted);
-  font-size:15px;
-}
-
-.platform-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
-}
-
-.platform-card{
-  position:relative;
-  min-height:260px;
-  border:1px solid var(--border);
-  border-radius:27px;
-  background:linear-gradient(145deg,#191710,#0e0e0c);
-  padding:27px 18px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  overflow:hidden;
-  transition:.35s;
-  box-shadow:0 12px 35px #0008;
-}
-
-.platform-card::before{
-  content:"";
-  position:absolute;
-  width:150px;
-  height:150px;
-  border-radius:50%;
-  background:#ffce32;
-  filter:blur(90px);
-  opacity:.12;
-  top:-60px;
-  right:-50px;
-  pointer-events:none;
-}
-
-.platform-card:hover{
-  transform:translateY(-8px);
-  border-color:var(--gold);
-  box-shadow:0 15px 40px #ffce3230;
-}
-
-.logo-box{
-  width:105px;
-  height:105px;
-  border:1px solid #ffce3250;
-  border-radius:27px;
-  display:grid;
-  place-items:center;
-  padding:10px;
-  margin-bottom:18px;
-  background:#0c0c0b;
-  box-shadow:0 0 25px #ffce3215;
-  overflow:hidden;
-}
-
-.logo-box img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  border-radius:12px;
-}
-
-.logo-fallback{
-  color:var(--gold);
-  font:800 27px Poppins;
-  display:none;
-}
-
-.platform-card h3{
-  font-size:21px;
-  font-weight:700;
-  margin-bottom:11px;
-}
-
-.live{
-  display:flex;
-  align-items:center;
-  gap:9px;
-  color:#32dfa1;
-  font:700 14px Poppins;
-  letter-spacing:2px;
-  margin-bottom:15px;
-}
-
-.live-dot{
-  width:10px;
-  height:10px;
-  background:#32dfa1;
-  border-radius:50%;
-  box-shadow:0 0 12px #32dfa1;
-  animation:blink 1.4s infinite;
-}
-
-@keyframes blink{
-  50%{opacity:.3}
-}
-
-.open-link{
-  background:linear-gradient(110deg,#ffe58a,#ffca29);
-  color:#171000;
-  border-radius:30px;
-  padding:10px 25px;
-  font-weight:800;
-  font-size:14px;
-  transition:.25s;
-}
-
-.open-link:hover{
-  transform:scale(1.05);
-  box-shadow:0 0 22px #ffce3266;
+from{opacity:.15;transform:scale(.6)}
+to{opacity:1;transform:scale(1.5)}
 }
 
 /* WELCOME POPUP */
-
-.overlay{
-  position:fixed;
-  inset:0;
-  z-index:500;
-  display:grid;
-  place-items:center;
-  padding:20px;
-  background:rgba(0,0,0,.96);
-  backdrop-filter:blur(15px);
+.welcome-overlay{
+position:fixed;
+inset:0;
+z-index:999;
+background:#030303;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:22px;
+overflow-y:auto;
 }
-
-.welcome{
-  width:min(650px,100%);
-  text-align:center;
-  padding:42px 30px;
-  border:1px solid #ffce3280;
-  border-radius:42px;
-  background:linear-gradient(145deg,#211e13,#0e0e0b);
-  box-shadow:0 0 70px #ffce3220;
-  animation:appear .6s ease;
+.welcome-overlay.hidden{display:none}
+.welcome-card{
+width:100%;
+max-width:850px;
+padding:55px 35px;
+text-align:center;
+border:1px solid #a78319;
+border-radius:45px;
+background:linear-gradient(145deg,#211d10,#10100d);
+box-shadow:0 0 60px #ffca2815;
+position:relative;
+overflow:hidden;
 }
-
-@keyframes appear{
-  from{opacity:0;transform:translateY(25px) scale(.95)}
-  to{opacity:1;transform:none}
+.welcome-card:before{
+content:"";
+position:absolute;
+width:250px;height:250px;
+background:#ffca28;
+filter:blur(130px);
+opacity:.12;
+top:-100px;left:30%;
 }
-
 .welcome-logo{
-  width:125px;
-  height:125px;
-  border:3px solid var(--gold);
-  border-radius:50%;
-  padding:12px;
-  object-fit:contain;
-  margin-bottom:22px;
-  box-shadow:0 0 35px #ffce3250;
+width:125px;height:125px;
+border:3px solid var(--gold);
+border-radius:50%;
+padding:10px;
+margin:0 auto 35px;
+display:grid;
+place-items:center;
+box-shadow:0 0 30px #ffca2830;
+position:relative;
 }
-
-.welcome .eyebrow{
-  font-size:13px;
-  letter-spacing:5px;
-  margin-bottom:15px;
+.welcome-logo img{
+width:100%;height:100%;object-fit:contain;border-radius:50%;
 }
-
-.welcome h1{
-  font-size:clamp(27px,5vw,42px);
-  line-height:1.7;
-  margin:12px 0;
+.welcome-eyebrow{
+color:var(--gold);
+font-family:Poppins,sans-serif;
+letter-spacing:5px;
+font-weight:700;
+font-size:14px;
+margin-bottom:30px;
+position:relative;
 }
-
-.welcome h1 span{color:var(--gold)}
-
-.welcome h2{
-  font:800 40px Poppins;
-  color:var(--gold);
-  letter-spacing:2px;
-  margin:18px 0;
-  text-shadow:0 0 25px #ffce3260;
+.welcome-card h1{
+font-size:clamp(32px,7vw,55px);
+line-height:1.5;
+font-weight:800;
+position:relative;
 }
-
-.welcome p{
-  color:var(--muted);
-  font-size:17px;
-  line-height:2;
-  margin:20px 0 30px;
+.welcome-card h1 span{
+color:var(--gold);
 }
-
+.welcome-brand{
+font-family:Poppins,sans-serif;
+font-weight:900;
+font-size:clamp(38px,8vw,56px);
+color:var(--gold);
+margin:25px 0;
+text-shadow:0 0 30px #ffca2840;
+position:relative;
+}
+.welcome-text{
+font-size:21px;
+line-height:2;
+color:var(--muted);
+margin:15px 0 35px;
+position:relative;
+}
 .enter-btn{
-  display:block;
-  width:100%;
-  border:0;
-  border-radius:30px;
-  padding:19px;
-  background:linear-gradient(110deg,#ffe58a,#ffca29);
-  color:#171000;
-  font-size:21px;
-  font-weight:800;
-  cursor:pointer;
-  box-shadow:0 10px 35px #ffce3230;
-  transition:.3s;
+width:100%;
+max-width:550px;
+border:0;
+border-radius:22px;
+padding:22px;
+font-family:'Hind Siliguri',sans-serif;
+font-size:25px;
+font-weight:800;
+background:linear-gradient(110deg,var(--gold2),var(--gold));
+color:#151008;
+box-shadow:0 10px 30px #ffca2830;
+cursor:pointer;
+transition:.3s;
+position:relative;
+}
+.enter-btn:hover{transform:translateY(-4px);box-shadow:0 12px 35px #ffca2855}
+
+/* NAVBAR */
+header{
+position:sticky;top:0;z-index:100;
+background:rgba(8,8,8,.94);
+backdrop-filter:blur(18px);
+border-bottom:1px solid var(--border);
+}
+body.light header{background:rgba(255,250,240,.95)}
+.nav{
+min-height:88px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+}
+.brand{display:flex;align-items:center;gap:13px}
+.brand-logo{
+width:75px;height:75px;
+border:2px solid var(--gold);
+border-radius:50%;
+padding:7px;
+display:grid;place-items:center;
+}
+.brand-logo img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+.brand-name{font-family:Poppins,sans-serif;font-size:25px;font-weight:900}
+.brand-name span{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.theme{
+height:53px;width:53px;border-radius:50%;
+border:1px solid var(--border);
+background:var(--card);color:var(--gold);
+font-size:23px;cursor:pointer;
+}
+.telegram{
+background:linear-gradient(110deg,var(--gold2),var(--gold));
+color:#15100a;padding:15px 24px;
+border-radius:50px;
+font-family:Poppins,sans-serif;
+font-size:16px;font-weight:800;
 }
 
-.enter-btn:hover{transform:translateY(-4px)}
+/* HERO */
+.hero{
+min-height:480px;
+display:flex;align-items:center;justify-content:center;
+text-align:center;padding:70px 15px;
+}
+.hero-tag{
+display:inline-block;
+border:1px solid var(--border);
+border-radius:40px;
+padding:13px 27px;
+color:var(--gold);
+letter-spacing:5px;
+font-family:Poppins,sans-serif;
+font-size:14px;font-weight:600;
+margin-bottom:35px;
+background:#ffca2808;
+}
+.hero h1{
+font-family:Poppins,sans-serif;
+font-size:clamp(38px,8vw,70px);
+font-weight:900;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{
+font-size:22px;line-height:2;
+color:var(--muted);margin-top:20px;
+}
+.hero-line{
+height:5px;width:180px;margin:45px auto 0;
+border-radius:20px;
+background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
 
-.hidden{display:none!important}
+/* PLATFORMS */
+.platform-section{padding:65px 0 90px}
+.section-heading{text-align:center;margin-bottom:55px}
+.eyebrow{
+font-family:Poppins,sans-serif;
+font-weight:700;letter-spacing:5px;
+font-size:14px;color:var(--gold);
+}
+.section-heading h2{
+font-family:Poppins,sans-serif;
+font-size:clamp(30px,6vw,50px);
+font-weight:900;margin-top:18px;
+}
+.section-heading h2 span{color:var(--gold)}
+.section-heading p{font-size:19px;color:var(--muted);margin-top:12px}
+.platform-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:22px;
+}
+.platform-card{
+min-height:340px;padding:35px 20px 25px;
+background:linear-gradient(145deg,#201c10,#11110e);
+border:1px solid var(--border);
+border-radius:35px;
+text-align:center;
+display:flex;flex-direction:column;align-items:center;
+transition:.35s;
+box-shadow:0 12px 35px #0005;
+position:relative;overflow:hidden;
+}
+body.light .platform-card{background:linear-gradient(145deg,#fff8e6,#fff)}
+.platform-card:hover{
+transform:translateY(-8px);
+border-color:var(--gold);
+box-shadow:0 12px 40px #ffca2820;
+}
+.platform-logo{
+height:125px;width:125px;
+border:1px solid var(--border);
+border-radius:30px;
+background:#10100e;padding:12px;
+display:grid;place-items:center;
+margin-bottom:23px;
+}
+.platform-logo img{
+width:100%;height:100%;object-fit:contain;border-radius:12px;
+}
+.platform-logo .fallback{
+font-family:Poppins,sans-serif;font-size:35px;
+font-weight:900;color:var(--gold);
+}
+.platform-card h3{
+font-family:Poppins,sans-serif;font-size:21px;
+font-weight:800;margin-bottom:13px;
+}
+.live{
+display:flex;align-items:center;gap:10px;
+font-family:Poppins,sans-serif;font-weight:800;
+letter-spacing:3px;font-size:15px;
+color:var(--green);margin-bottom:22px;
+}
+.live-dot{
+height:12px;width:12px;background:var(--green);
+border-radius:50%;box-shadow:0 0 15px var(--green);
+animation:pulse 1.5s infinite;
+}
+@keyframes pulse{50%{opacity:.4;transform:scale(.75)}}
+.open-btn{
+width:100%;margin-top:auto;padding:15px;
+border:1px solid var(--gold);border-radius:18px;
+background:linear-gradient(100deg,#ffdf75,#ffbf20);
+color:#171008;font-family:Poppins,sans-serif;
+font-weight:800;font-size:15px;transition:.25s;
+}
+.open-btn:hover{transform:scale(1.03);box-shadow:0 0 25px #ffca2850}
 
 /* FOOTER */
-
 footer{
-  border-top:1px solid var(--border);
-  padding:35px 15px;
-  text-align:center;
-  color:var(--muted);
+padding:45px 15px;text-align:center;
+border-top:1px solid var(--border);
 }
+.footer-logo{font-family:Poppins,sans-serif;font-size:27px;font-weight:900}
+.footer-logo span{color:var(--gold)}
+footer p{color:var(--muted);margin-top:10px;font-size:15px}
+.footer-telegram{display:inline-block;margin-top:20px}
 
-.footer-logo{
-  font:800 25px Poppins;
-  color:var(--gold);
-  margin-bottom:8px;
+@media(min-width:850px){
+.platform-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-
-footer p{font-size:13px;margin-top:8px}
-
-/* LIGHT MODE */
-
-body.light{
-  --bg:#f5f2e9;
-  --text:#201d14;
-  --muted:#716b5d;
-  --border:rgba(150,110,15,.25);
-}
-
-body.light .platform-card{
-  background:linear-gradient(145deg,#fff,#f4eedc);
-}
-
-body.light .logo-box{background:#fff}
-body.light header{background:rgba(255,255,255,.95)}
-body.light .icon-btn{background:#fff}
-
-/* MOBILE */
-
-@media(max-width:800px){
-  .platform-grid{grid-template-columns:repeat(2,1fr)}
-  .brand-name{font-size:23px}
-  .brand-logo{width:60px;height:60px}
-  .nav{min-height:90px}
-}
-
-@media(max-width:500px){
-  .nav{width:94%;gap:8px}
-  .brand{gap:9px}
-  .brand-logo{width:52px;height:52px}
-  .brand-name{font-size:18px}
-  .icon-btn{width:43px;height:43px;font-size:20px}
-  .telegram{padding:12px 13px;font-size:13px}
-  .platform-grid{gap:13px}
-  .platform-card{min-height:220px;padding:17px 9px;border-radius:23px}
-  .logo-box{width:85px;height:85px;border-radius:22px}
-  .platform-card h3{font-size:16px}
-  .open-link{padding:9px 17px;font-size:12px}
-  .section-heading h2{font-size:29px}
-  .welcome{padding:32px 20px;border-radius:30px}
-  .welcome-logo{width:100px;height:100px}
-  .welcome h2{font-size:32px}
-  .welcome p{font-size:15px}
-  .welcome .eyebrow{letter-spacing:3px;font-size:11px}
+@media(max-width:600px){
+.welcome-card{padding:35px 18px;border-radius:32px}
+.welcome-logo{width:100px;height:100px;margin-bottom:27px}
+.welcome-eyebrow{font-size:10px;letter-spacing:3px}
+.welcome-text{font-size:17px}
+.enter-btn{font-size:21px;padding:18px}
+.nav{min-height:75px}
+.brand-logo{width:58px;height:58px}
+.brand-name{font-size:19px}
+.theme{width:43px;height:43px;font-size:19px}
+.telegram{padding:12px 15px;font-size:13px}
+.hero{min-height:430px;padding:60px 10px}
+.hero-tag{font-size:10px;letter-spacing:3px;padding:12px 15px}
+.hero p{font-size:18px}
+.section-heading{margin-bottom:40px}
+.eyebrow{font-size:11px;letter-spacing:3px}
+.section-heading h2{font-size:32px}
+.section-heading p{font-size:16px}
+.platform-grid{gap:14px}
+.platform-card{min-height:300px;padding:25px 12px 17px;border-radius:27px}
+.platform-logo{height:100px;width:100px;padding:10px;border-radius:25px;margin-bottom:20px}
+.platform-card h3{font-size:15px;min-height:45px}
+.live{font-size:12px;gap:7px}
+.open-btn{font-size:11px;padding:13px 5px;border-radius:14px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="space" id="stars"></div>
+<div class="space"><div id="stars"></div></div>
 
-<!-- WELCOME -->
+<!-- WELCOME POPUP -->
+<div class="welcome-overlay" id="welcomeScreen">
+<div class="welcome-card">
 
-<div class="overlay" id="welcomeScreen">
-  <div class="welcome">
-
-    <img src="./icon.png" class="welcome-logo"
-         alt="NEXTHOPE Logo">
-
-    <div class="eyebrow">
-      WELCOME TO NEXTHOPE
-    </div>
-
-    <h1>
-      Sapno ki <span>Udaan</span> में आपका स्वागत है
-    </h1>
-
-    <h2>NEXTHOPE</h2>
-
-    <p>
-      आपकी नई शुरुआत, आपके सपनों की नई उड़ान।<br>
-      सीखते रहिए और आगे बढ़ते रहिए।
-    </p>
-
-    <button class="enter-btn" onclick="enterWebsite()">
-      आगे बढ़ें →
-    </button>
-
-  </div>
+<div class="welcome-logo">
+<img src="icon.png" alt="NEXTHOPE Logo"
+onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#ffca28;font-size:50px;font-weight:900>N</span>'">
 </div>
 
-<!-- HEADER -->
+<div class="welcome-eyebrow">
+WELCOME TO YOUR LEARNING WORLD
+</div>
 
+<h1>
+Sapno ki <span>Udaan</span> में आपका<br>
+स्वागत है
+</h1>
+
+<div class="welcome-brand">NEXTHOPE</div>
+
+<p class="welcome-text">
+आपकी नई शुरुआत, आपके सपनों की नई उड़ान।<br>
+सीखते रहिए और आगे बढ़ते रहिए।
+</p>
+
+<button class="enter-btn" onclick="enterWebsite()">
+आगे बढ़ें →
+</button>
+
+</div>
+</div>
+
+<!-- NAVBAR -->
 <header>
-  <div class="nav">
+<div class="container nav">
+<a href="#" class="brand">
+<div class="brand-logo">
+<img src="icon.png" alt="NEXTHOPE"
+onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#ffca28;font-size:35px;font-weight:900>N</span>'">
+</div>
+<div class="brand-name">NEX<span>THOPE</span></div>
+</a>
 
-    <a href="#" class="brand">
-      <img src="./icon.png" class="brand-logo"
-           alt="NEXTHOPE Logo">
-
-      <div class="brand-name">
-        NEXT<span>HOPE</span>
-      </div>
-    </a>
-
-    <div class="nav-right">
-
-      <button class="icon-btn" id="themeToggle">☀</button>
-
-      <a class="telegram"
-         href="https://t.me/+pIIqwJ1lwVwyZWFl"
-         target="_blank" rel="noopener">
-        ➤ Telegram
-      </a>
-
-    </div>
-  </div>
+<div class="nav-right">
+<button class="theme" id="themeToggle">☀</button>
+<a href="https://t.me/+pIIqwJ1lwVwyZWFl" target="_blank" class="telegram">➤ Telegram</a>
+</div>
+</div>
 </header>
 
-<!-- ALL PLATFORMS -->
-
-<main>
-<section class="platform-section">
-<div class="container">
-
-  <div class="section-heading">
-    <div class="eyebrow">YOUR LEARNING UNIVERSE</div>
-
-    <h2>
-      Explore <span class="gradient">Platforms</span> ✦
-    </h2>
-
-    <p>
-      अपनी पसंद का प्लेटफॉर्म चुनें और अपनी सीखने की यात्रा शुरू करें।
-    </p>
-  </div>
-
-  <div class="platform-grid">
-
-    <!-- SELECTION WAY -->
-    <div class="platform-card">
-      <div class="logo-box">
-        <img src="./sw.png" alt="Selection Way">
-      </div>
-      <h3>Selection Way</h3>
-      <div class="live"><span class="live-dot"></span> LIVE</div>
-      <a class="open-link" href="https://apps.nexthope.sbs/sw/" target="_blank" rel="noopener">Open Platform ↗</a>
-    </div>
-
-    <!-- VIDYAGRAM -->
-    <div class="platform-card">
-      <div class="logo-box">
-        <img src="./vg.png" alt="Vidyagram">
-      </div>
-      <h3>Vidyagram</h3>
-      <div class="live"><span class="live-dot"></span> LIVE</div>
-      <a class="open-link" href="https://apps.nexthope.sbs/vidyagram/" target="_blank" rel="noopener">Open Platform ↗</a>
-    </div>
-
-    <!-- EXAMPUR -->
-    <div class="platform-card">
-      <div class="logo-box">
-        <img src="./exp.png" alt="Exampur">
-      </div>
-      <h3>Exampur</h3>
-      <div class="live"><span class="live-dot"></span> LIVE</div>
-      <a class="open-link" href="https://apps.nexthope.sbs/exampur/" target="_blank" rel="noopener">Open Platform ↗</a>
-    </div>
-
-    <!-- UNACADEMY -->
-    <div class="platform-card">
-      <div class="logo-box">
-        <img src="./un.png" alt="Unacademy">
-      </div>
-      <h3>Unacademy</h3>
-      <div class="live"><span class="live-dot"></span> LIVE</div>
-      <a class="open-link" href="https://apps.nexthope.sbs/unacademy/" target="_blank" rel="noopener">Open Platform ↗</a>
-    </div>
-
-    <!-- VIBRANT -->
-    <div class="platform-card">
-      <div class="logo-box">
-        <img src="./vb.png" alt="Vibrant Academy">
-      </div>
-      <h3>Vibrant Academy</h3>
-      <div class="live"><span class="live-dot"></span> LIVE</div>
-      <a class="open-link" href="#" onclick="return false">Link Pending</a>
-    </div>
-
-    <!-- CAREERWILL -->
-    <div class="platform-card">
-      <div class="logo-box">
-        <img src="./cw.png" alt="CareerWill">
-      </div>
-      <h3>CareerWill</h3>
-      <div class="live"><span class="live-dot"></span> LIVE</div>
-      <a class="open-link" href="https://apps.nexthope.sbs/careerwill/" target="_blank" rel="noopener">Open Platform ↗</a>
-    </div>
-
-    <!-- S&F -->
-    <div class="platform-card">
-      <div class="logo-box">
-        <img src="./sf.png" alt="S&F">
-      </div>
-      <h3>S&F</h3>
-      <div class="live"><span class="live-dot"></span> LIVE</div>
-      <a class="open-link" href="https://apps.nexthope.sbs/sf/" target="_blank" rel="noopener">Open Platform ↗</a>
-    </div>
-
-    <!-- NEXT TOPPERS -->
-    <div class="platform-card">
-      <div class="logo-box">
-        <img src="./nt.png" alt="Next Toppers">
-      </div>
-      <h3>Next Toppers</h3>
-      <div class="live"><span class="live-dot"></span> LIVE</div>
-      <a class="open-link" href="https://apps.nexthope.sbs/nexttopper/" target="_blank" rel="noopener">Open Platform ↗</a>
-    </div>
-
-    <!-- ALLEN -->
-    <div class="platform-card">
-      <div class="logo-box">
-        <img src="./al.png" alt="Allen">
-      </div>
-      <h3>Allen</h3>
-      <div class="live"><span class="live-dot"></span> LIVE</div>
-      <a class="open-link" href="https://apps.nexthope.sbs/Allen/" target="_blank" rel="noopener">Open Platform ↗</a>
-    </div>
-
-    <!-- MASTER SAHAB -->
-    <div class="platform-card">
-      <div class="logo-box">
-        <img src="./mastersahab.png" alt="Master Sahab">
-      </div>
-      <h3>Master Sahab</h3>
-      <div class="live"><span class="live-dot"></span> LIVE</div>
-      <a class="open-link" href="https://apps.nexthope.sbs/mastersahab/" target="_blank" rel="noopener">Open Platform ↗</a>
-    </div>
-
-    <!-- RWA -->
-    <div class="platform-card">
-      <div class="logo-box">
-        <img
-          src="./rwa.png"
-          alt="RWA Logo"
-          onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
-        >
-        <span class="logo-fallback">RWA</span>
-      </div>
-
-      <h3>RWA</h3>
-
-      <div class="live">
-        <span class="live-dot"></span> LIVE
-      </div>
-
-      <a class="open-link"
-         href="https://studyapkmod.ai.studio/rwa-v3"
-         target="_blank"
-         rel="noopener">
-         Open Platform ↗
-      </a>
-    </div>
-
-  </div>
+<!-- HERO -->
+<section class="hero">
+<div>
+<div class="hero-tag">✦ YOUR FUTURE STARTS HERE ✦</div>
+<h1>WELCOME TO <span>NEXTHOPE</span></h1>
+<p>सपने बड़े रखो, मेहनत जारी रखो।<br>
+तुम्हारी सफलता की नई शुरुआत यहाँ से है।</p>
+<div class="hero-line"></div>
 </div>
 </section>
-</main>
 
-<!-- FOOTER -->
+<!-- PLATFORMS -->
+<section class="platform-section" id="platforms">
+<div class="container">
+
+<div class="section-heading">
+<div class="eyebrow">YOUR LEARNING DESTINATION</div>
+<h2>EXPLORE <span>PLATFORMS</span></h2>
+<p>अपना पसंदीदा प्लेटफॉर्म चुनें और अपनी पढ़ाई शुरू करें।</p>
+</div>
+
+<div class="platform-grid" id="platformGrid"></div>
+
+</div>
+</section>
 
 <footer>
-  <div class="footer-logo">NEXTHOPE</div>
-  <p>Sapno ki Udaan | Explore Your Universe</p>
-  <p>Made with 💛 for every dreamer.</p>
-  <p>© <span id="year"></span> NEXTHOPE. All Rights Reserved.</p>
+<div class="footer-logo">Sapno ki Udaan | <span>NEXTHOPE</span></div>
+<p>सपनों को नई उड़ान देने का एक नया सफर।</p>
+<a class="telegram footer-telegram" href="https://t.me/+pIIqwJ1lwVwyZWFl" target="_blank">➤ Join Our Telegram</a>
+<p>© <span id="year"></span> NEXTHOPE. All Rights Reserved.</p>
 </footer>
 
 <script>
 
-/* WELCOME */
-
+/* WELCOME POPUP */
 function enterWebsite(){
-  document.getElementById('welcomeScreen')
-    .classList.add('hidden');
+document.getElementById("welcomeScreen").classList.add("hidden");
 }
 
-/* THEME */
+/* PLATFORM DATA */
+const platforms=[
+{name:"Selection Way",logo:"sw.png",link:"https://apps.nexthope.sbs/sw/"},
+{name:"Vidyagram",logo:"vg.png",link:"https://apps.nexthope.sbs/vidyagram/"},
+{name:"Exampur",logo:"exp.png",link:"https://apps.nexthope.sbs/exampur/"},
+{name:"Unacademy",logo:"un.png",link:"https://apps.nexthope.sbs/unacademy/"},
+{name:"Vibrant Academy",logo:"vb.png",link:"https://apps.nexthope.sbs/vidyagram/"},
+{name:"CareerWill",logo:"cw.png",link:"https://apps.nexthope.sbs/careerwill/"},
+{name:"S&F",logo:"sf.png",link:"https://apps.nexthope.sbs/sf/"},
+{name:"Next Toppers",logo:"nt.png",link:"https://apps.nexthope.sbs/nexttopper/"},
+{name:"Allen",logo:"al.png",link:"https://apps.nexthope.sbs/Allen/"},
+{name:"Master Sahab",logo:"ms.png",link:"https://apps.nexthope.sbs/mastersahab/"},
+{name:"RWA",logo:"rwa.png",link:"https://studyapkmod.ai.studio/rwa-v3"}
+];
 
-const toggle=document.getElementById('themeToggle');
+/* CREATE CARDS */
+const grid=document.getElementById("platformGrid");
 
-if(localStorage.getItem('nexthopeTheme')==='light'){
-  document.body.classList.add('light');
-  toggle.textContent='☾';
-}
+platforms.forEach(platform=>{
+const card=document.createElement("div");
+card.className="platform-card";
 
-toggle.addEventListener('click',()=>{
-  document.body.classList.toggle('light');
+const logo=document.createElement("div");
+logo.className="platform-logo";
 
-  const light=document.body.classList.contains('light');
+const img=document.createElement("img");
+img.src=platform.logo;
+img.alt=platform.name;
 
-  localStorage.setItem(
-    'nexthopeTheme',
-    light?'light':'dark'
-  );
+img.onerror=function(){
+logo.innerHTML="";
+const fallback=document.createElement("span");
+fallback.className="fallback";
+fallback.textContent=platform.name.substring(0,2).toUpperCase();
+logo.appendChild(fallback);
+};
+logo.appendChild(img);
 
-  toggle.textContent=light?'☾':'☀';
+const title=document.createElement("h3");
+title.textContent=platform.name;
+
+const status=document.createElement("div");
+status.className="live";
+status.innerHTML='<span class="live-dot"></span> LIVE';
+
+const button=document.createElement("a");
+button.className="open-btn";
+button.href=platform.link;
+button.target="_blank";
+button.rel="noopener noreferrer";
+button.textContent="OPEN PLATFORM ↗";
+
+card.append(logo,title,status,button);
+grid.appendChild(card);
 });
 
 /* STARS */
-
-const stars=document.getElementById('stars');
-
-for(let i=0;i<90;i++){
-  const star=document.createElement('span');
-  star.className='star';
-
-  const size=Math.random()*3+1;
-
-  star.style.width=size+'px';
-  star.style.height=size+'px';
-  star.style.left=Math.random()*100+'%';
-  star.style.top=Math.random()*100+'%';
-  star.style.animationDelay=Math.random()*4+'s';
-
-  stars.appendChild(star);
+const stars=document.getElementById("stars");
+for(let i=0;i<110;i++){
+const star=document.createElement("span");
+star.className="star";
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+const size=Math.random()*3+1;
+star.style.width=size+"px";
+star.style.height=size+"px";
+star.style.animationDelay=Math.random()*4+"s";
+star.style.animationDuration=(2+Math.random()*4)+"s";
+stars.appendChild(star);
 }
 
-/* YEAR */
+/* THEME */
+const themeButton=document.getElementById("themeToggle");
+if(localStorage.getItem("nexthope-theme")==="light"){
+document.body.classList.add("light");
+themeButton.textContent="☾";
+}
+themeButton.addEventListener("click",()=>{
+document.body.classList.toggle("light");
+const light=document.body.classList.contains("light");
+localStorage.setItem("nexthope-theme",light?"light":"dark");
+themeButton.textContent=light?"☾":"☀";
+});
 
-document.getElementById('year').textContent=
-new Date().getFullYear();
+/* YEAR */
+document.getElementById("year").textContent=new Date().getFullYear();
 
 </script>
-
 </body>
 </html>
