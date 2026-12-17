@@ -12,17 +12,17 @@
 <style>
 :root{
 --bg:#080808;
---panel:#11110f;
+--card:#12120f;
 --text:#fff;
 --muted:#aaa69a;
 --gold:#f6c832;
---gold2:#ffdf70;
---line:rgba(246,200,50,.25);
---green:#27d99a;
---shadow:0 16px 42px rgba(0,0,0,.38);
+--gold2:#ffe68a;
+--green:#29d99b;
+--border:rgba(246,200,50,.27);
+--shadow:0 15px 45px rgba(0,0,0,.45);
 }
 
-*{box-sizing:border-box;margin:0;padding:0}
+*{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 
 body{
@@ -33,149 +33,199 @@ min-height:100vh;
 overflow-x:hidden;
 }
 
-button,a{font:inherit}
-button{cursor:pointer}
 a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
 
-.bg-glow{
+/* BACKGROUND */
+
+.space{
 position:fixed;
 inset:0;
-z-index:-1;
+z-index:-2;
+overflow:hidden;
 pointer-events:none;
 background:
-radial-gradient(ellipse at 10% 30%,rgba(246,200,50,.08),transparent 35%),
-radial-gradient(ellipse at 90% 70%,rgba(246,200,50,.055),transparent 32%);
+radial-gradient(ellipse at 15% 20%,rgba(246,200,50,.10),transparent 35%),
+radial-gradient(ellipse at 85% 70%,rgba(255,174,30,.07),transparent 35%);
 }
 
-/* NAVBAR */
+.glow{
+position:absolute;
+width:280px;
+height:280px;
+border-radius:50%;
+background:#e6b82b;
+filter:blur(120px);
+opacity:.10;
+animation:glowMove 8s infinite alternate;
+}
+
+.glow.one{top:10%;left:-140px}
+.glow.two{bottom:5%;right:-140px;background:#ff9e25}
+
+@keyframes glowMove{
+from{transform:translate(0,0)}
+to{transform:translate(70px,45px)}
+}
+
+#stars{position:absolute;inset:0}
+
+.star{
+position:absolute;
+width:3px;
+height:3px;
+background:#ffe58b;
+border-radius:50%;
+animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:.15;transform:scale(.6)}
+to{opacity:1;transform:scale(1.5)}
+}
+
+/* HEADER */
 
 header{
 position:sticky;
 top:0;
-z-index:20;
-background:rgba(8,8,8,.94);
-backdrop-filter:blur(16px);
-border-bottom:1px solid var(--line);
+z-index:50;
+background:rgba(8,8,8,.92);
+backdrop-filter:blur(18px);
+border-bottom:1px solid var(--border);
+box-shadow:0 5px 25px #0008;
 }
 
 .nav{
-width:min(1180px,92%);
-height:88px;
+width:min(1200px,92%);
+height:85px;
 margin:auto;
 display:flex;
 align-items:center;
 justify-content:space-between;
-gap:16px;
+gap:12px;
 }
 
 .brand{
 display:flex;
 align-items:center;
-gap:14px;
+gap:13px;
 }
 
-.brand-mark{
-height:58px;
-width:58px;
+.brand-logo{
+width:57px;
+height:57px;
 border:1.5px solid var(--gold);
 border-radius:50%;
 display:grid;
 place-items:center;
+font:800 27px Poppins;
 color:var(--gold);
-font-size:29px;
-font-weight:800;
-box-shadow:0 0 24px #f6c83218;
+box-shadow:0 0 22px #f6c83235;
 }
 
 .brand-name{
-font:800 clamp(19px,3vw,29px) Poppins,sans-serif;
+font:800 clamp(18px,3vw,28px) Poppins;
 letter-spacing:-1px;
 }
 
 .brand-name span{color:var(--gold)}
 
-.nav-actions{
+.nav-right{
 display:flex;
 align-items:center;
 gap:12px;
 }
 
 .theme-btn{
-height:48px;
-width:48px;
+height:47px;
+width:47px;
 border-radius:50%;
-border:1px solid var(--line);
-background:var(--panel);
+border:1px solid var(--border);
+background:#15140f;
 color:var(--gold);
 font-size:20px;
 }
 
 .telegram{
-background:linear-gradient(135deg,var(--gold2),var(--gold));
-color:#171000;
-border:0;
-border-radius:28px;
 padding:13px 23px;
+border-radius:30px;
+background:linear-gradient(110deg,var(--gold2),var(--gold));
+color:#171000;
 font-weight:800;
-box-shadow:0 7px 25px #f6c83222;
+box-shadow:0 0 22px #f6c83225;
 }
 
 /* HERO */
 
 .hero{
-width:min(1180px,92%);
-margin:0 auto;
-padding:48px 0 26px;
+width:min(1100px,92%);
+margin:auto;
 text-align:center;
+padding:55px 0 35px;
 }
 
-.kicker{
-color:var(--gold);
+.eyebrow{
 font:600 11px Poppins;
 letter-spacing:3px;
+color:var(--gold);
 }
 
 .hero h1{
-font-size:clamp(30px,5vw,48px);
-line-height:1.25;
-margin:10px 0;
+font-size:clamp(34px,6vw,55px);
+margin:12px 0;
+font-weight:800;
 }
 
-.hero h1 span{color:var(--gold)}
+.gradient{
+background:linear-gradient(100deg,#fff0a6,#f6c832,#ff9d25);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
 
 .hero p{
+max-width:650px;
+margin:auto;
 color:var(--muted);
 font-size:15px;
-max-width:650px;
-margin:0 auto;
-line-height:1.8;
+line-height:1.9;
 }
 
-/* PLATFORMS */
+.hero-line{
+width:100px;
+height:3px;
+margin:23px auto 0;
+border-radius:10px;
+background:linear-gradient(90deg,transparent,var(--gold),transparent);
+box-shadow:0 0 15px var(--gold);
+}
 
-.platforms{
-width:min(1180px,92%);
-margin:0 auto;
-padding:24px 0 70px;
+/* PLATFORM SECTION */
+
+.platform-section{
+width:min(1150px,92%);
+margin:auto;
+padding:25px 0 75px;
 }
 
 .section-head{
 display:flex;
-align-items:end;
 justify-content:space-between;
-gap:15px;
-margin-bottom:22px;
+align-items:end;
+margin-bottom:25px;
+gap:10px;
 }
 
 .section-head h2{
-font:700 23px Poppins,sans-serif;
+font:700 23px Poppins;
 }
 
 .section-head h2 span{color:var(--gold)}
 
 .section-head p{
-color:var(--muted);
 font-size:13px;
+color:var(--muted);
 margin-top:5px;
 }
 
@@ -185,13 +235,16 @@ grid-template-columns:repeat(2,minmax(0,1fr));
 gap:20px;
 }
 
+/* PLATFORM CARD */
+
 .platform-card{
 position:relative;
-min-height:225px;
-padding:27px 18px 22px;
-border:1px solid var(--line);
-border-radius:34px;
-background:linear-gradient(145deg,rgba(25,24,19,.96),rgba(14,14,13,.98));
+min-height:275px;
+padding:25px 15px;
+border:1px solid var(--border);
+border-radius:32px;
+background:
+linear-gradient(145deg,rgba(27,26,20,.98),rgba(12,12,11,.98));
 display:flex;
 flex-direction:column;
 align-items:center;
@@ -199,7 +252,7 @@ justify-content:center;
 text-align:center;
 overflow:hidden;
 box-shadow:var(--shadow);
-transition:transform .25s,border-color .25s;
+transition:.35s;
 }
 
 .platform-card:before{
@@ -208,78 +261,126 @@ position:absolute;
 width:170px;
 height:170px;
 border-radius:50%;
-background:#f6c8320b;
-filter:blur(35px);
+background:#f6c832;
+filter:blur(90px);
+opacity:.09;
 top:-100px;
-right:-60px;
+right:-70px;
+transition:.4s;
 }
 
 .platform-card:hover{
-transform:translateY(-5px);
-border-color:rgba(246,200,50,.6);
+transform:translateY(-7px);
+border-color:#ffe16b;
+box-shadow:
+0 0 12px #f6c83222,
+0 15px 40px #0009;
 }
 
+.platform-card:hover:before{opacity:.25}
+
 .platform-icon{
-width:92px;
-height:92px;
-border:1px solid var(--line);
-border-radius:27px;
+width:104px;
+height:104px;
+border-radius:28px;
+border:1px solid var(--border);
+background:#0b0b09;
 display:grid;
 place-items:center;
-margin-bottom:20px;
-background:#0d0d0c;
+padding:10px;
+margin-bottom:17px;
+box-shadow:0 0 20px #f6c83212;
 position:relative;
 }
 
-.platform-icon span{
-width:64px;
-height:64px;
-border-radius:18px;
-background:linear-gradient(145deg,#252218,#111);
-display:grid;
-place-items:center;
+.platform-icon img{
+width:100%;
+height:100%;
+object-fit:contain;
+border-radius:12px;
+}
+
+.fallback-logo{
+font:800 25px Poppins;
 color:var(--gold);
-font:800 21px Poppins;
-border:1px solid #f6c83222;
 }
 
 .platform-card h3{
-font-size:22px;
+font-size:21px;
 font-weight:700;
-line-height:1.3;
+line-height:1.4;
 }
 
 .status{
-display:inline-flex;
+display:flex;
 align-items:center;
+justify-content:center;
 gap:9px;
-margin-top:15px;
-color:var(--gold);
-font:700 14px Poppins;
+color:var(--green);
+font:700 13px Poppins;
 letter-spacing:2px;
+margin-top:10px;
 }
 
 .status-dot{
-height:10px;
-width:10px;
+height:9px;
+width:9px;
 border-radius:50%;
-background:var(--gold);
-box-shadow:0 0 12px #f6c83288;
+background:var(--green);
+box-shadow:0 0 12px var(--green);
+animation:live 1.5s infinite;
+}
+
+@keyframes live{
+50%{opacity:.35;transform:scale(.75)}
+}
+
+.open-link{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+margin-top:18px;
+padding:10px 22px;
+border-radius:25px;
+background:linear-gradient(110deg,var(--gold2),var(--gold));
+color:#171000;
+font:700 12px Poppins;
+box-shadow:0 5px 20px #f6c83222;
+transition:.25s;
+}
+
+.open-link:hover{
+transform:scale(1.06);
+box-shadow:0 0 25px #f6c83266;
+}
+
+.pending{
+color:#e8c86b;
+font:600 12px Poppins;
+letter-spacing:1px;
+margin-top:15px;
 }
 
 /* FOOTER */
 
 footer{
-border-top:1px solid var(--line);
-padding:27px 4%;
+border-top:1px solid var(--border);
+padding:35px 15px;
 text-align:center;
-color:var(--muted);
-font-size:12px;
+background:#0c0b09;
 }
 
-footer strong{
-color:var(--gold);
-font:700 15px Poppins;
+.footer-logo{
+font:800 23px Poppins;
+}
+
+.footer-logo span{color:var(--gold)}
+
+footer p{
+color:var(--muted);
+font-size:12px;
+margin-top:9px;
 }
 
 /* WELCOME POPUP */
@@ -288,101 +389,90 @@ font:700 15px Poppins;
 position:fixed;
 inset:0;
 z-index:100;
-background:rgba(0,0,0,.88);
-backdrop-filter:blur(12px);
 display:grid;
 place-items:center;
 padding:18px;
-transition:opacity .3s;
+background:rgba(0,0,0,.91);
+backdrop-filter:blur(15px);
 }
 
 .welcome{
 width:min(440px,100%);
-padding:34px 25px 28px;
+padding:35px 24px;
 text-align:center;
-border:1px solid rgba(246,200,50,.48);
-border-radius:28px;
-background:linear-gradient(145deg,#19170f,#0d0d0c);
-box-shadow:0 25px 90px #000;
-animation:pop .45s ease;
+border:1px solid #f6c83277;
+border-radius:30px;
+background:linear-gradient(145deg,#211e13,#0c0c0a);
+box-shadow:0 0 35px #f6c83218,0 25px 90px #000;
+animation:popup .5s ease;
 }
 
-@keyframes pop{
-from{
-opacity:0;
-transform:translateY(18px) scale(.97);
-}
-to{
-opacity:1;
-transform:none;
-}
+@keyframes popup{
+from{opacity:0;transform:translateY(20px) scale(.95)}
+to{opacity:1;transform:none}
 }
 
-.welcome-symbol{
-width:78px;
-height:78px;
-border:1.5px solid var(--gold);
+.welcome-logo{
+width:85px;
+height:85px;
+border:2px solid var(--gold);
 border-radius:50%;
 display:grid;
 place-items:center;
-margin:0 auto 17px;
+margin:0 auto 18px;
 color:var(--gold);
-font:800 35px Poppins;
-}
-
-.welcome .eyebrow{
-font:600 10px Poppins;
-letter-spacing:3px;
-color:var(--gold);
+font:800 37px Poppins;
+box-shadow:0 0 30px #f6c83235;
 }
 
 .welcome h1{
-font-size:27px;
-margin:9px 0 5px;
+font-size:26px;
+margin:12px 0;
 }
 
 .welcome h1 span{color:var(--gold)}
 
-.welcome .sub{
-font:800 25px Poppins;
+.welcome-brand{
+font:800 29px Poppins;
 letter-spacing:1px;
-color:var(--gold2);
+color:var(--gold);
 margin:12px 0;
+text-shadow:0 0 20px #f6c83255;
 }
 
 .welcome p{
-color:var(--muted);
 font-size:14px;
 line-height:1.8;
-margin:8px 0 20px;
+color:var(--muted);
+margin-bottom:22px;
 }
 
-.enter{
+.enter-btn{
 width:100%;
+padding:14px;
 border:0;
 border-radius:14px;
-padding:14px;
 background:linear-gradient(110deg,var(--gold2),var(--gold));
 color:#171000;
 font-weight:800;
 font-size:16px;
+box-shadow:0 5px 20px #f6c83230;
 }
 
 .hidden{display:none!important}
 
-/* LIGHT THEME */
+/* LIGHT MODE */
 
 body.light{
 --bg:#f7f4e9;
---panel:#fffdf5;
 --text:#211d10;
 --muted:#6f6855;
---line:rgba(153,116,0,.27);
+--border:rgba(153,116,0,.27);
 --shadow:0 14px 36px rgba(80,60,0,.10);
 }
 
 body.light header{
-background:rgba(247,244,233,.94);
+background:rgba(247,244,233,.95);
 }
 
 body.light .platform-card{
@@ -393,97 +483,80 @@ body.light .platform-icon{
 background:#fff9e8;
 }
 
-body.light .platform-icon span{
-background:#fff3c9;
-}
+body.light footer{background:#eee8d8}
 
 body.light .welcome{
 background:linear-gradient(145deg,#fffdf5,#f6efd9);
 }
 
-body.light .overlay{
-background:rgba(20,18,10,.62);
-}
-
-/* RESPONSIVE */
+/* MOBILE */
 
 @media(max-width:650px){
 
-.nav{height:78px}
+.nav{height:76px}
 
-.brand-mark{
-width:50px;
-height:50px;
-font-size:25px;
+.brand-logo{
+width:49px;
+height:49px;
+font-size:24px;
 }
 
+.brand-name{font-size:19px}
+
 .telegram{
-padding:11px 16px;
+padding:11px 15px;
 font-size:13px;
 }
 
 .theme-btn{
-width:43px;
-height:43px;
+width:42px;
+height:42px;
 }
 
-.hero{padding:35px 0 18px}
+.hero{padding:38px 0 25px}
 
-.platforms{padding-top:18px}
+.hero h1{font-size:36px}
 
 .platform-grid{gap:14px}
 
 .platform-card{
-min-height:205px;
-padding:20px 10px;
-border-radius:29px;
+min-height:235px;
+padding:20px 9px;
+border-radius:28px;
 }
 
 .platform-icon{
-width:82px;
-height:82px;
-margin-bottom:16px;
+width:86px;
+height:86px;
+border-radius:24px;
+padding:8px;
 }
 
-.platform-icon span{
-width:58px;
-height:58px;
-font-size:18px;
+.platform-card h3{font-size:16px}
+
+.open-link{
+padding:9px 15px;
+font-size:11px;
+margin-top:14px;
 }
 
-.platform-card h3{font-size:17px}
-
-.status{
-font-size:12px;
-margin-top:12px;
-}
+.status{font-size:11px}
 
 .section-head h2{font-size:19px}
-
 }
 
 @media(max-width:380px){
-
-.brand-name{font-size:17px}
-
-.brand-mark{
-width:44px;
-height:44px;
-}
-
-.telegram{padding:10px 12px}
-
-.platform-card h3{font-size:15px}
-
-.platform-card{min-height:190px}
-
+.brand-name{font-size:16px}
+.telegram{padding:10px 11px}
+.platform-card h3{font-size:14px}
+.platform-card{min-height:220px}
 }
 
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{
 animation:none!important;
-scroll-behavior:auto!important;
 transition:none!important;
+scroll-behavior:auto!important;
 }
 }
 </style>
@@ -491,32 +564,33 @@ transition:none!important;
 
 <body>
 
-<div class="bg-glow"></div>
+<div class="space">
+<div class="glow one"></div>
+<div class="glow two"></div>
+<div id="stars"></div>
+</div>
 
 <!-- WELCOME POPUP -->
 
 <div class="overlay" id="welcomeScreen">
-
 <div class="welcome">
 
-<div class="welcome-symbol">N</div>
+<div class="welcome-logo">N</div>
 
-<div class="eyebrow">
-WELCOME TO YOUR LEARNING WORLD
-</div>
+<div class="eyebrow">WELCOME TO YOUR LEARNING WORLD</div>
 
 <h1>
 Sapno ki <span>Udaan</span> में आपका स्वागत है
 </h1>
 
-<div class="sub">NEXTHOPE</div>
+<div class="welcome-brand">NEXTHOPE</div>
 
 <p>
 आपकी नई शुरुआत, आपके सपनों की नई उड़ान।<br>
 सीखते रहिए और आगे बढ़ते रहिए।
 </p>
 
-<button class="enter" onclick="enterWebsite()">
+<button class="enter-btn" onclick="enterWebsite()">
 आगे बढ़ें →
 </button>
 
@@ -526,123 +600,190 @@ Sapno ki <span>Udaan</span> में आपका स्वागत है
 <!-- HEADER -->
 
 <header>
-
 <div class="nav">
 
-<a class="brand" href="#">
-
-<div class="brand-mark">N</div>
+<a href="#" class="brand">
+<div class="brand-logo">N</div>
 
 <div class="brand-name">
 NEXT<span>HOPE</span>
 </div>
-
 </a>
 
-<div class="nav-actions">
+<div class="nav-right">
 
-<button class="theme-btn" id="themeToggle">
-☀
-</button>
+<button class="theme-btn" id="themeToggle">☀</button>
 
 <a class="telegram" href="#" onclick="return false">
 ➤ Telegram
 </a>
 
 </div>
-
 </div>
 </header>
 
-<!-- MAIN -->
+<!-- HERO -->
 
 <main>
 
 <section class="hero">
 
-<div class="kicker">
-EXPLORE YOUR UNIVERSE
-</div>
+<div class="eyebrow">✦ EXPLORE YOUR UNIVERSE ✦</div>
 
 <h1>
-Sapno ki <span>Udaan</span>
+Sapno ki <span class="gradient">Udaan</span>
 </h1>
 
 <p>
-आपकी पढ़ाई और सफलता की यात्रा के लिए सभी learning platforms एक ही जगह।
-अपना प्लेटफॉर्म चुनें और अपनी तैयारी जारी रखें।
+आपकी पढ़ाई और सफलता की यात्रा के लिए सभी Learning Platforms एक ही जगह।
+अपना पसंदीदा प्लेटफॉर्म चुनें और अपनी तैयारी जारी रखें।
 </p>
+
+<div class="hero-line"></div>
 
 </section>
 
-<!-- PLATFORM SECTION -->
+<!-- ALL PLATFORMS -->
 
-<section class="platforms" id="platforms">
+<section class="platform-section">
 
 <div class="section-head">
-
 <div>
-<h2>Our <span>Platforms</span></h2>
-<p>आपके पसंदीदा learning platforms</p>
+<div class="eyebrow">YOUR LEARNING UNIVERSE</div>
+<h2>Our <span>Platforms</span> 🚀</h2>
+<p>अपने पसंदीदा प्लेटफॉर्म पर जाने के लिए नीचे क्लिक करें।</p>
 </div>
-
 </div>
 
 <div class="platform-grid">
 
-<article class="platform-card">
-<div class="platform-icon"><span>SW</span></div>
+<!-- SELECTION WAY -->
+
+<div class="platform-card">
+<div class="platform-icon">
+<img src="sw.png" alt="Selection Way Logo">
+</div>
 <h3>Selection Way</h3>
-<div class="status"><i class="status-dot"></i> LINK SOON</div>
-</article>
+<div class="status"><i class="status-dot"></i> LIVE</div>
+<a class="open-link" href="https://apps.nexthope.sbs/sw/" target="_blank" rel="noopener">
+Open Platform ↗
+</a>
+</div>
 
-<article class="platform-card">
-<div class="platform-icon"><span>VG</span></div>
+<!-- VIDYAGRAM -->
+
+<div class="platform-card">
+<div class="platform-icon">
+<img src="vg.png" alt="Vidyagram Logo">
+</div>
 <h3>Vidyagram</h3>
-<div class="status"><i class="status-dot"></i> LINK SOON</div>
-</article>
+<div class="status"><i class="status-dot"></i> LIVE</div>
+<a class="open-link" href="https://apps.nexthope.sbs/vidyagram/" target="_blank" rel="noopener">
+Open Platform ↗
+</a>
+</div>
 
-<article class="platform-card">
-<div class="platform-icon"><span>EX</span></div>
+<!-- EXAMPUR -->
+
+<div class="platform-card">
+<div class="platform-icon">
+<img src="exp.png" alt="Exampur Logo">
+</div>
 <h3>Exampur</h3>
-<div class="status"><i class="status-dot"></i> LINK SOON</div>
-</article>
+<div class="status"><i class="status-dot"></i> LIVE</div>
+<a class="open-link" href="https://apps.nexthope.sbs/exampur/" target="_blank" rel="noopener">
+Open Platform ↗
+</a>
+</div>
 
-<article class="platform-card">
-<div class="platform-icon"><span>U</span></div>
+<!-- UNACADEMY -->
+
+<div class="platform-card">
+<div class="platform-icon">
+<img src="un.png" alt="Unacademy Logo">
+</div>
 <h3>Unacademy</h3>
-<div class="status"><i class="status-dot"></i> LINK SOON</div>
-</article>
+<div class="status"><i class="status-dot"></i> LIVE</div>
+<a class="open-link" href="https://apps.nexthope.sbs/unacademy/" target="_blank" rel="noopener">
+Open Platform ↗
+</a>
+</div>
 
-<article class="platform-card">
-<div class="platform-icon"><span>VA</span></div>
+<!-- VIBRANT ACADEMY -->
+
+<div class="platform-card">
+<div class="platform-icon">
+<img src="vb.png" alt="Vibrant Academy Logo">
+</div>
 <h3>Vibrant Academy</h3>
 <div class="status"><i class="status-dot"></i> LINK SOON</div>
-</article>
+<div class="pending">LINK NOT ADDED</div>
+</div>
 
-<article class="platform-card">
-<div class="platform-icon"><span>CW</span></div>
+<!-- CAREER WILL -->
+
+<div class="platform-card">
+<div class="platform-icon">
+<img src="cw.png" alt="Career Will Logo">
+</div>
 <h3>Career Will</h3>
-<div class="status"><i class="status-dot"></i> LINK SOON</div>
-</article>
+<div class="status"><i class="status-dot"></i> LIVE</div>
+<a class="open-link" href="https://apps.nexthope.sbs/careerwill/" target="_blank" rel="noopener">
+Open Platform ↗
+</a>
+</div>
 
-<article class="platform-card">
-<div class="platform-icon"><span>S&amp;F</span></div>
+<!-- S&F -->
+
+<div class="platform-card">
+<div class="platform-icon">
+<img src="sf.png" alt="S&F Logo">
+</div>
 <h3>S&amp;F</h3>
-<div class="status"><i class="status-dot"></i> LINK SOON</div>
-</article>
+<div class="status"><i class="status-dot"></i> LIVE</div>
+<a class="open-link" href="https://apps.nexthope.sbs/sf/" target="_blank" rel="noopener">
+Open Platform ↗
+</a>
+</div>
 
-<article class="platform-card">
-<div class="platform-icon"><span>NT</span></div>
+<!-- NEXT TOPPERS -->
+
+<div class="platform-card">
+<div class="platform-icon">
+<img src="nt.png" alt="Next Toppers Logo">
+</div>
 <h3>Next Toppers</h3>
-<div class="status"><i class="status-dot"></i> LINK SOON</div>
-</article>
+<div class="status"><i class="status-dot"></i> LIVE</div>
+<a class="open-link" href="https://apps.nexthope.sbs/nexttopper/" target="_blank" rel="noopener">
+Open Platform ↗
+</a>
+</div>
 
-<article class="platform-card">
-<div class="platform-icon"><span>A</span></div>
+<!-- ALLEN -->
+
+<div class="platform-card">
+<div class="platform-icon">
+<img src="al.png" alt="Allen Logo">
+</div>
 <h3>Allen</h3>
-<div class="status"><i class="status-dot"></i> LINK SOON</div>
-</article>
+<div class="status"><i class="status-dot"></i> LIVE</div>
+<a class="open-link" href="https://apps.nexthope.sbs/Allen/" target="_blank" rel="noopener">
+Open Platform ↗
+</a>
+</div>
+
+<!-- MASTER SAHAB -->
+
+<div class="platform-card">
+<div class="platform-icon">
+<span class="fallback-logo">MS</span>
+</div>
+<h3>Master Sahab</h3>
+<div class="status"><i class="status-dot"></i> LIVE</div>
+<a class="open-link" href="https://apps.nexthope.sbs/mastersahab/" target="_blank" rel="noopener">
+Open Platform ↗
+</a>
+</div>
 
 </div>
 </section>
@@ -653,11 +794,13 @@ Sapno ki <span>Udaan</span>
 
 <footer>
 
-<strong>NEXTHOPE</strong>
+<div class="footer-logo">
+NEXT<span>HOPE</span>
+</div>
 
-<p>
-© <span id="year"></span> Sapno ki Udaan. All rights reserved.
-</p>
+<p>Sapno ki Udaan — Explore Your Universe ✨</p>
+
+<p>© <span id="year"></span> NEXTHOPE. All Rights Reserved.</p>
 
 </footer>
 
@@ -666,17 +809,12 @@ Sapno ki <span>Udaan</span>
 /* WELCOME POPUP */
 
 function enterWebsite(){
-
 document.getElementById('welcomeScreen').classList.add('hidden');
-
-sessionStorage.setItem('sduWelcomeSeen','yes');
-
+sessionStorage.setItem('nexthopeWelcome','yes');
 }
 
-if(sessionStorage.getItem('sduWelcomeSeen')==='yes'){
-
+if(sessionStorage.getItem('nexthopeWelcome')==='yes'){
 document.getElementById('welcomeScreen').classList.add('hidden');
-
 }
 
 /* YEAR */
@@ -688,32 +826,57 @@ new Date().getFullYear();
 
 const themeButton=document.getElementById('themeToggle');
 
-if(localStorage.getItem('sduTheme')==='light'){
-
+if(localStorage.getItem('nexthopeTheme')==='light'){
 document.body.classList.add('light');
-
 }
 
-function updateThemeIcon(){
-
+function updateTheme(){
 themeButton.textContent=
 document.body.classList.contains('light')?'☾':'☀';
-
 }
 
-updateThemeIcon();
+updateTheme();
 
 themeButton.addEventListener('click',()=>{
-
 document.body.classList.toggle('light');
 
 localStorage.setItem(
-'sduTheme',
+'nexthopeTheme',
 document.body.classList.contains('light')?'light':'dark'
 );
 
-updateThemeIcon();
+updateTheme();
+});
 
+/* STAR ANIMATION */
+
+const stars=document.getElementById('stars');
+
+for(let i=0;i<90;i++){
+const star=document.createElement('span');
+star.className='star';
+
+const size=Math.random()*2+1;
+
+star.style.width=size+'px';
+star.style.height=size+'px';
+star.style.left=Math.random()*100+'%';
+star.style.top=Math.random()*100+'%';
+star.style.animationDelay=Math.random()*4+'s';
+star.style.animationDuration=(2+Math.random()*4)+'s';
+
+stars.appendChild(star);
+}
+
+/* LOGO FALLBACK */
+
+document.querySelectorAll('.platform-icon img').forEach(img=>{
+img.addEventListener('error',()=>{
+const fallback=document.createElement('span');
+fallback.className='fallback-logo';
+fallback.textContent=img.alt.split(' ')[0].substring(0,2).toUpperCase();
+img.replaceWith(fallback);
+});
 });
 
 </script>
